@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useFormStatus } from "react-dom";
 import { setBudgetLimit, deleteBudget } from "./budget-actions";
 import { PiggyBank, Trash2, AlertTriangle, CheckCircle2 } from "lucide-react";
+import { toast } from "sonner";
 import { formatMonthLabel } from "@/utils/date-format";
 
 const inputClass =
@@ -70,8 +71,6 @@ export default function BudgetSection({
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [confirmId, setConfirmId] = useState<string | null>(null);
-  const [formError, setFormError] = useState<string | null>(null);
-  const [deleteError, setDeleteError] = useState<string | null>(null);
 
   const expenseCategories = categories.filter((c: any) => c.type === "expense");
   const colorById = new Map<string, string>(
@@ -124,25 +123,25 @@ export default function BudgetSection({
   const overCount = rows.filter((r) => r.status === "over").length;
 
   const handleSet = async (formData: FormData) => {
-    setFormError(null);
-    try {
-      await setBudgetLimit(formData);
-    } catch (err: any) {
-      setFormError(err?.message || "Could not save the budget. Try again.");
+    const res = await setBudgetLimit(formData);
+    if ("error" in res) {
+      toast.error(res.error);
+      return;
     }
+    toast.success("Budget saved");
   };
 
-  const handleDelete = async (budgetId: string) => {
-    setDeleteError(null);
-    try {
-      await deleteBudget(budgetId);
+  const handleDelete = (budgetId: string) => {
+    startTransition(async () => {
+      const res = await deleteBudget(budgetId);
+      if ("error" in res) {
+        toast.error(res.error);
+        return;
+      }
       setConfirmId(null);
-      startTransition(() => {
-        router.refresh();
-      });
-    } catch (err: any) {
-      setDeleteError(err?.message || "Could not delete the budget.");
-    }
+      toast.success("Budget deleted");
+      router.refresh();
+    });
   };
 
   return (
@@ -280,12 +279,6 @@ export default function BudgetSection({
               </div>
             </div>
 
-            {formError && (
-              <p role="alert" className="text-sm text-red-400">
-                {formError}
-              </p>
-            )}
-
             <SubmitButton />
           </form>
         </section>
@@ -305,12 +298,6 @@ export default function BudgetSection({
               {rows.length} {rows.length === 1 ? "budget" : "budgets"}
             </span>
           </header>
-
-          {deleteError && (
-            <p role="alert" className="px-5 pt-4 text-sm text-red-400">
-              {deleteError}
-            </p>
-          )}
 
           {rows.length === 0 ? (
             <div className="px-6 py-14 text-center text-sm text-slate-500">
@@ -385,10 +372,7 @@ export default function BudgetSection({
                         </span>
                         <button
                           type="button"
-                          onClick={() => {
-                            setDeleteError(null);
-                            setConfirmId(r.id);
-                          }}
+                          onClick={() => setConfirmId(r.id)}
                           aria-label={`Delete ${r.name} budget`}
                           className={`ml-2 p-1.5 rounded-md text-slate-500 hover:text-red-400 hover:bg-slate-800 transition-colors sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100 ${focusRing}`}
                         >

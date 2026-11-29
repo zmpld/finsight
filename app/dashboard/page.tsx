@@ -13,6 +13,8 @@ import TimeframeFilter from "./TimeframeFilter";
 import AddTransactionSection from "./AddTransactionSection";
 import DashboardSidebar from "./DashboardSidebar";
 import SettingsSection from "./SettingsSection";
+import { DashboardNavProvider, PendingContent } from "./NavigationProvider";
+import { TabSkeleton } from "./Skeletons";
 import { formatMonthLabel } from "@/utils/date-format";
 import {
   Wallet,
@@ -195,18 +197,10 @@ function Meter({
 function DashboardFallback() {
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex">
-      <div className="hidden lg:block w-64 bg-slate-900 border-r border-slate-800 animate-pulse" />
-      <div className="flex-1 p-6 lg:p-10 space-y-6 animate-pulse">
-        <div className="h-14 rounded-xl bg-slate-900/60 border border-slate-800" />
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
-          {[0, 1, 2, 3].map((i) => (
-            <div
-              key={i}
-              className="h-32 rounded-xl bg-slate-900/60 border border-slate-800"
-            />
-          ))}
-        </div>
-        <div className="h-72 rounded-xl bg-slate-900/60 border border-slate-800" />
+      <div className="hidden lg:block w-64 shrink-0 bg-slate-900 border-r border-slate-800" />
+      <div className="flex-1 min-w-0 mx-auto w-full max-w-[1440px] p-5 sm:p-8 lg:p-10 space-y-8">
+        <div className="h-14 rounded-xl bg-slate-900/60 border border-slate-800 animate-pulse" />
+        <TabSkeleton tab="overview" />
       </div>
     </div>
   );
@@ -463,312 +457,328 @@ async function DashboardContent({
           : "negative";
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col lg:flex-row antialiased">
-      <DashboardSidebar />
+    <DashboardNavProvider>
+      <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col lg:flex-row antialiased">
+        <DashboardSidebar />
 
-      <main className="flex-1 min-w-0 overflow-y-auto">
-        <div className="mx-auto w-full max-w-[1440px] p-5 sm:p-8 lg:p-10 space-y-8">
-          {/* Page header: greeting only on Overview, hidden entirely on Settings */}
-          {activeTab !== "settings" && (
-            <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between pb-6 border-b border-slate-800">
-              <div>
-                {activeTab === "overview" && (
-                  <h1 className="text-2xl font-semibold tracking-tight">
-                    Welcome back, {displayName}
-                  </h1>
-                )}
-                <p
-                  className={`text-sm text-slate-400 ${activeTab === "overview" ? "mt-1" : ""}`}
-                >
-                  Showing data for{" "}
-                  <span className="text-slate-200 font-medium">
-                    {displayLabel}
-                  </span>
-                </p>
-              </div>
-              <TimeframeFilter currentMonth={currentMonth} />
-            </div>
-          )}
-
-          {/* TAB: OVERVIEW */}
-          {activeTab === "overview" && (
-            <div className="space-y-8">
-              {/* KPI row */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
-                <KpiCard
-                  label="Net cash flow"
-                  icon={Wallet}
-                  tone={netBalance < 0 ? "negative" : "neutral"}
-                  value={
-                    netBalance < 0
-                      ? `-${formatPeso(Math.abs(netBalance))}`
-                      : formatPeso(netBalance)
-                  }
-                  footer={
-                    momChange !== null ? (
-                      <span
-                        className={`inline-flex items-center gap-1.5 font-medium ${
-                          momChange >= 0 ? "text-emerald-400" : "text-red-400"
-                        }`}
-                      >
-                        {momChange >= 0 ? (
-                          <TrendingUp className="h-3.5 w-3.5" />
-                        ) : (
-                          <TrendingDown className="h-3.5 w-3.5" />
-                        )}
-                        {momChange >= 0 ? "+" : ""}
-                        {momChange}% vs last month
-                      </span>
-                    ) : (
-                      <span>
-                        {netBalance >= 0
-                          ? "Positive net cash position"
-                          : "Net cash deficit in period"}
-                      </span>
-                    )
-                  }
-                />
-                <KpiCard
-                  label="Income"
-                  icon={TrendingUp}
-                  tone="positive"
-                  value={formatPeso(totalIncome)}
-                  footer={
-                    <span className="truncate">{incomeSourcesLabel}</span>
-                  }
-                />
-                <KpiCard
-                  label="Expenses"
-                  icon={TrendingDown}
-                  tone="negative"
-                  value={formatPeso(totalExpense)}
-                  footer={
-                    budgetUsedPct !== null ? (
-                      <span className={`font-medium ${TONES[budgetTone].text}`}>
-                        {budgetUsedPct}% of {formatPeso(totalBudgetLimit, 0)}{" "}
-                        budget used
-                      </span>
-                    ) : (
-                      <span>{expenseCount} expense transactions logged</span>
-                    )
-                  }
-                />
-                <KpiCard
-                  label="Savings rate"
-                  icon={PiggyBank}
-                  tone={savingsTone}
-                  value={savingsRate === null ? "—" : `${savingsRate}%`}
-                  footer={
-                    <span>
-                      {savingsRate === null
-                        ? "Add income to calculate"
-                        : savingsRate >= 20
-                          ? "Above the 20% benchmark"
-                          : "Below the 20% benchmark"}
+        <main className="flex-1 min-w-0 overflow-y-auto">
+          <div className="mx-auto w-full max-w-[1440px] p-5 sm:p-8 lg:p-10 space-y-8">
+            {/* Page header: greeting only on Overview, hidden entirely on Settings */}
+            {activeTab !== "settings" && (
+              <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between pb-6 border-b border-slate-800">
+                <div>
+                  {activeTab === "overview" && (
+                    <h1 className="text-2xl font-semibold tracking-tight">
+                      Welcome back, {displayName}
+                    </h1>
+                  )}
+                  <p
+                    className={`text-sm text-slate-400 ${activeTab === "overview" ? "mt-1" : ""}`}
+                  >
+                    Showing data for{" "}
+                    <span className="text-slate-200 font-medium">
+                      {displayLabel}
                     </span>
-                  }
-                />
+                  </p>
+                </div>
+                <TimeframeFilter currentMonth={currentMonth} />
               </div>
+            )}
 
-              {/* Analysis row: health meters + top categories */}
-              <div className="grid grid-cols-1 xl:grid-cols-5 gap-6">
-                <Panel className="xl:col-span-3">
-                  <PanelHeader
-                    icon={Gauge}
-                    title="Financial health"
-                    description={`Spending efficiency for ${displayLabel}`}
-                    right={
-                      <span className="inline-flex items-center gap-1.5 self-start sm:self-auto text-xs font-medium px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">
-                        <Activity className="h-3.5 w-3.5 text-slate-400" />
-                        {filteredTransactions.length} transactions
-                      </span>
-                    }
-                  />
-                  <div className="p-5 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
-                    <Meter
-                      label="Income spent"
-                      readout={`${expenseRatio}%`}
-                      pct={expenseRatio}
-                      tone={ratioTone}
-                      caption={`${formatPeso(totalExpense)} of ${formatPeso(totalIncome)} inflow`}
-                    />
-                    <Meter
-                      label="Budget used"
-                      readout={
-                        budgetUsedPct === null ? "Not set" : `${budgetUsedPct}%`
+            <PendingContent>
+              {/* TAB: OVERVIEW */}
+              {activeTab === "overview" && (
+                <div className="space-y-8">
+                  {/* KPI row */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+                    <KpiCard
+                      label="Net cash flow"
+                      icon={Wallet}
+                      tone={netBalance < 0 ? "negative" : "neutral"}
+                      value={
+                        netBalance < 0
+                          ? `-${formatPeso(Math.abs(netBalance))}`
+                          : formatPeso(netBalance)
                       }
-                      pct={budgetUsedPct ?? 0}
-                      tone={budgetTone}
-                      caption={
-                        budgetUsedPct === null
-                          ? "Set a monthly budget to track this"
-                          : `${formatPeso(totalExpense)} of ${formatPeso(totalBudgetLimit)}`
-                      }
-                    />
-                    <Meter
-                      label="Top category share"
-                      readout={`${topSpendShare}%`}
-                      pct={topSpendShare}
-                      tone="accent"
-                      caption={
-                        topCategory
-                          ? `${topCategory[0]} leads total expenses`
-                          : "No expense concentration yet"
+                      footer={
+                        momChange !== null ? (
+                          <span
+                            className={`inline-flex items-center gap-1.5 font-medium ${
+                              momChange >= 0
+                                ? "text-emerald-400"
+                                : "text-red-400"
+                            }`}
+                          >
+                            {momChange >= 0 ? (
+                              <TrendingUp className="h-3.5 w-3.5" />
+                            ) : (
+                              <TrendingDown className="h-3.5 w-3.5" />
+                            )}
+                            {momChange >= 0 ? "+" : ""}
+                            {momChange}% vs last month
+                          </span>
+                        ) : (
+                          <span>
+                            {netBalance >= 0
+                              ? "Positive net cash position"
+                              : "Net cash deficit in period"}
+                          </span>
+                        )
                       }
                     />
-                    <div
-                      className={`rounded-lg border p-4 flex gap-3 items-start ${
-                        netBalance >= 0
-                          ? "border-emerald-500/20 bg-emerald-500/5"
-                          : "border-red-500/20 bg-red-500/5"
-                      }`}
-                    >
-                      {netBalance >= 0 ? (
-                        <CheckCircle2 className="h-5 w-5 mt-0.5 shrink-0 text-emerald-400" />
-                      ) : (
-                        <AlertTriangle className="h-5 w-5 mt-0.5 shrink-0 text-red-400" />
-                      )}
-                      <div className="min-w-0">
-                        <p
-                          className={`text-sm font-semibold ${netBalance >= 0 ? "text-emerald-400" : "text-red-400"}`}
+                    <KpiCard
+                      label="Income"
+                      icon={TrendingUp}
+                      tone="positive"
+                      value={formatPeso(totalIncome)}
+                      footer={
+                        <span className="truncate">{incomeSourcesLabel}</span>
+                      }
+                    />
+                    <KpiCard
+                      label="Expenses"
+                      icon={TrendingDown}
+                      tone="negative"
+                      value={formatPeso(totalExpense)}
+                      footer={
+                        budgetUsedPct !== null ? (
+                          <span
+                            className={`font-medium ${TONES[budgetTone].text}`}
+                          >
+                            {budgetUsedPct}% of{" "}
+                            {formatPeso(totalBudgetLimit, 0)} budget used
+                          </span>
+                        ) : (
+                          <span>
+                            {expenseCount} expense transactions logged
+                          </span>
+                        )
+                      }
+                    />
+                    <KpiCard
+                      label="Savings rate"
+                      icon={PiggyBank}
+                      tone={savingsTone}
+                      value={savingsRate === null ? "—" : `${savingsRate}%`}
+                      footer={
+                        <span>
+                          {savingsRate === null
+                            ? "Add income to calculate"
+                            : savingsRate >= 20
+                              ? "Above the 20% benchmark"
+                              : "Below the 20% benchmark"}
+                        </span>
+                      }
+                    />
+                  </div>
+
+                  {/* Analysis row: health meters + top categories */}
+                  <div className="grid grid-cols-1 xl:grid-cols-5 gap-6">
+                    <Panel className="xl:col-span-3">
+                      <PanelHeader
+                        icon={Gauge}
+                        title="Financial health"
+                        description={`Spending efficiency for ${displayLabel}`}
+                        right={
+                          <span className="inline-flex items-center gap-1.5 self-start sm:self-auto text-xs font-medium px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">
+                            <Activity className="h-3.5 w-3.5 text-slate-400" />
+                            {filteredTransactions.length} transactions
+                          </span>
+                        }
+                      />
+                      <div className="p-5 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+                        <Meter
+                          label="Income spent"
+                          readout={`${expenseRatio}%`}
+                          pct={expenseRatio}
+                          tone={ratioTone}
+                          caption={`${formatPeso(totalExpense)} of ${formatPeso(totalIncome)} inflow`}
+                        />
+                        <Meter
+                          label="Budget used"
+                          readout={
+                            budgetUsedPct === null
+                              ? "Not set"
+                              : `${budgetUsedPct}%`
+                          }
+                          pct={budgetUsedPct ?? 0}
+                          tone={budgetTone}
+                          caption={
+                            budgetUsedPct === null
+                              ? "Set a monthly budget to track this"
+                              : `${formatPeso(totalExpense)} of ${formatPeso(totalBudgetLimit)}`
+                          }
+                        />
+                        <Meter
+                          label="Top category share"
+                          readout={`${topSpendShare}%`}
+                          pct={topSpendShare}
+                          tone="accent"
+                          caption={
+                            topCategory
+                              ? `${topCategory[0]} leads total expenses`
+                              : "No expense concentration yet"
+                          }
+                        />
+                        <div
+                          className={`rounded-lg border p-4 flex gap-3 items-start ${
+                            netBalance >= 0
+                              ? "border-emerald-500/20 bg-emerald-500/5"
+                              : "border-red-500/20 bg-red-500/5"
+                          }`}
                         >
-                          {netBalance >= 0
-                            ? `Net surplus of ${formatPeso(netBalance)}`
-                            : `Deficit of ${formatPeso(Math.abs(netBalance))}`}
-                        </p>
-                        <p className="text-xs text-slate-400 mt-1">
-                          {savingsRate !== null && savingsRate >= 20
-                            ? "You are saving more than the recommended 20%."
-                            : "Aim to save at least 20% of income each month."}
-                        </p>
+                          {netBalance >= 0 ? (
+                            <CheckCircle2 className="h-5 w-5 mt-0.5 shrink-0 text-emerald-400" />
+                          ) : (
+                            <AlertTriangle className="h-5 w-5 mt-0.5 shrink-0 text-red-400" />
+                          )}
+                          <div className="min-w-0">
+                            <p
+                              className={`text-sm font-semibold ${netBalance >= 0 ? "text-emerald-400" : "text-red-400"}`}
+                            >
+                              {netBalance >= 0
+                                ? `Net surplus of ${formatPeso(netBalance)}`
+                                : `Deficit of ${formatPeso(Math.abs(netBalance))}`}
+                            </p>
+                            <p className="text-xs text-slate-400 mt-1">
+                              {savingsRate !== null && savingsRate >= 20
+                                ? "You are saving more than the recommended 20%."
+                                : "Aim to save at least 20% of income each month."}
+                            </p>
+                          </div>
+                        </div>
                       </div>
+                    </Panel>
+
+                    <Panel className="xl:col-span-2">
+                      <PanelHeader
+                        icon={ListOrdered}
+                        title="Top spending categories"
+                        description="Share of total expenses"
+                      />
+                      <div className="p-5">
+                        {topFive.length === 0 ? (
+                          <p className="text-sm text-slate-400">
+                            No expenses in this period. Add a transaction to see
+                            where your money goes.
+                          </p>
+                        ) : (
+                          <ul className="space-y-4">
+                            {topFive.map(([name, amount]) => {
+                              const share =
+                                totalExpense > 0
+                                  ? Math.round((amount / totalExpense) * 100)
+                                  : 0;
+                              return (
+                                <li key={name} className="space-y-1.5">
+                                  <div className="flex items-baseline justify-between gap-3 text-sm">
+                                    <span className="text-slate-200 truncate">
+                                      {name}
+                                    </span>
+                                    <span className="text-slate-300 tabular-nums shrink-0">
+                                      {formatPeso(amount)}
+                                      <span className="text-slate-500 ml-2">
+                                        {share}%
+                                      </span>
+                                    </span>
+                                  </div>
+                                  <div className="h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                                    <div
+                                      className="h-full rounded-full bg-blue-500 transition-[width] duration-700 ease-out"
+                                      style={{ width: `${share}%` }}
+                                    />
+                                  </div>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        )}
+                      </div>
+                    </Panel>
+                  </div>
+
+                  {/* Charts */}
+                  <Panel>
+                    <PanelHeader
+                      icon={BarChart3}
+                      title="Charts and report analysis"
+                      description={`Cash flow and spending concentration for ${displayLabel}`}
+                    />
+                    <div className="p-5">
+                      <ChartsSection
+                        transactions={filteredTransactions}
+                        enableDrillThrough={false}
+                      />
                     </div>
-                  </div>
-                </Panel>
+                  </Panel>
 
-                <Panel className="xl:col-span-2">
-                  <PanelHeader
-                    icon={ListOrdered}
-                    title="Top spending categories"
-                    description="Share of total expenses"
-                  />
-                  <div className="p-5">
-                    {topFive.length === 0 ? (
-                      <p className="text-sm text-slate-400">
-                        No expenses in this period. Add a transaction to see
-                        where your money goes.
-                      </p>
-                    ) : (
-                      <ul className="space-y-4">
-                        {topFive.map(([name, amount]) => {
-                          const share =
-                            totalExpense > 0
-                              ? Math.round((amount / totalExpense) * 100)
-                              : 0;
-                          return (
-                            <li key={name} className="space-y-1.5">
-                              <div className="flex items-baseline justify-between gap-3 text-sm">
-                                <span className="text-slate-200 truncate">
-                                  {name}
-                                </span>
-                                <span className="text-slate-300 tabular-nums shrink-0">
-                                  {formatPeso(amount)}
-                                  <span className="text-slate-500 ml-2">
-                                    {share}%
-                                  </span>
-                                </span>
-                              </div>
-                              <div className="h-1.5 rounded-full bg-slate-800 overflow-hidden">
-                                <div
-                                  className="h-full rounded-full bg-blue-500 transition-[width] duration-700 ease-out"
-                                  style={{ width: `${share}%` }}
-                                />
-                              </div>
-                            </li>
-                          );
-                        })}
-                      </ul>
-                    )}
-                  </div>
-                </Panel>
-              </div>
+                  <AIInsightsSection />
+                </div>
+              )}
 
-              {/* Charts */}
-              <Panel>
-                <PanelHeader
-                  icon={BarChart3}
-                  title="Charts and report analysis"
-                  description={`Cash flow and spending concentration for ${displayLabel}`}
-                />
-                <div className="p-5">
+              {/* TAB: ANALYTICS */}
+              {activeTab === "analytics" && (
+                <div className="space-y-6">
+                  <div>
+                    <h2 className="text-xl font-semibold tracking-tight">
+                      Financial analytics
+                    </h2>
+                    <p className="text-sm text-slate-400 mt-1">
+                      Detailed charts and spending breakdowns for {displayLabel}
+                      .
+                    </p>
+                  </div>
                   <ChartsSection
                     transactions={filteredTransactions}
-                    enableDrillThrough={false}
+                    enableDrillThrough={true}
                   />
                 </div>
-              </Panel>
+              )}
 
-              <AIInsightsSection />
-            </div>
-          )}
+              {/* TAB: MONTHLY BUDGET */}
+              {activeTab === "budgets" && (
+                <div className="space-y-6">
+                  <BudgetSection
+                    categories={categories}
+                    budgets={budgets || []}
+                    transactions={ledger}
+                    currentMonth={activeBudgetMonth}
+                  />
+                </div>
+              )}
 
-          {/* TAB: ANALYTICS */}
-          {activeTab === "analytics" && (
-            <div className="space-y-6">
-              <div>
-                <h2 className="text-xl font-semibold tracking-tight">
-                  Financial analytics
-                </h2>
-                <p className="text-sm text-slate-400 mt-1">
-                  Detailed charts and spending breakdowns for {displayLabel}.
-                </p>
-              </div>
-              <ChartsSection
-                transactions={filteredTransactions}
-                enableDrillThrough={true}
-              />
-            </div>
-          )}
+              {/* TAB: TRANSACTIONS */}
+              {activeTab === "transactions" && (
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+                  <div className="space-y-6">
+                    <AddTransactionSection
+                      categories={categories}
+                      today={today}
+                    />
+                    <ImportCsvForm />
+                  </div>
 
-          {/* TAB: MONTHLY BUDGET */}
-          {activeTab === "budgets" && (
-            <div className="space-y-6">
-              <BudgetSection
-                categories={categories}
-                budgets={budgets || []}
-                transactions={ledger}
-                currentMonth={activeBudgetMonth}
-              />
-            </div>
-          )}
+                  <div className="lg:col-span-2">
+                    <TransactionsSection
+                      transactions={recentTransactions}
+                      categories={categories}
+                    />
+                  </div>
+                </div>
+              )}
 
-          {/* TAB: TRANSACTIONS */}
-          {activeTab === "transactions" && (
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
-              <div className="space-y-6">
-                <AddTransactionSection categories={categories} today={today} />
-                <ImportCsvForm />
-              </div>
-
-              <div className="lg:col-span-2">
-                <TransactionsSection
-                  transactions={recentTransactions}
-                  categories={categories}
+              {/* TAB: SETTINGS */}
+              {activeTab === "settings" && (
+                <SettingsSection
+                  user={user}
+                  displayName={displayName}
+                  contactEmail={contactEmail}
                 />
-              </div>
-            </div>
-          )}
-
-          {/* TAB: SETTINGS */}
-          {activeTab === "settings" && (
-            <SettingsSection
-              user={user}
-              displayName={displayName}
-              contactEmail={contactEmail}
-            />
-          )}
-        </div>
-      </main>
-    </div>
+              )}
+            </PendingContent>
+          </div>
+        </main>
+      </div>
+    </DashboardNavProvider>
   );
 }

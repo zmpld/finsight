@@ -3,7 +3,9 @@
 
 import { useState, useTransition, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { createPortal } from "react-dom";
 import { addTransaction } from "./actions";
+import { toast } from "sonner";
 import {
   Utensils,
   Home,
@@ -91,7 +93,12 @@ export default function AddTransactionSection({
   );
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const filteredCategories = categories.filter((c) => c.type === txType);
+  const filteredCategories = categories
+    .filter((c) => c.type === txType)
+    // Keep "Miscellaneous" as the last tile; everything else keeps its order
+    .sort(
+      (a, b) => Number(/misc/i.test(a.name)) - Number(/misc/i.test(b.name)),
+    );
 
   // Escape closes the category dialog
   useEffect(() => {
@@ -100,7 +107,12 @@ export default function AddTransactionSection({
       if (e.key === "Escape") setIsModalOpen(false);
     };
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previousOverflow;
+    };
   }, [isModalOpen]);
 
   const handleTypeChange = (newType: "expense" | "income") => {
@@ -111,10 +123,21 @@ export default function AddTransactionSection({
     }
   };
 
-  const handleFormAction = async (formData: FormData) => {
-    await addTransaction(formData);
-    setSelectedCategory(null);
-    startTransition(() => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+
+    startTransition(async () => {
+      const res = await addTransaction(formData);
+      if ("error" in res) {
+        // The form keeps what was typed so nothing has to be re-entered
+        toast.error(res.error);
+        return;
+      }
+      toast.success("Transaction added");
+      form.reset();
+      setSelectedCategory(null);
       router.refresh();
     });
   };
@@ -140,7 +163,7 @@ export default function AddTransactionSection({
           </div>
         </header>
 
-        <form action={handleFormAction} className="p-5 space-y-5">
+        <form onSubmit={handleSubmit} className="p-5 space-y-5">
           {/* Values the server action reads */}
           <input type="hidden" name="type" value={txType} />
           <input
@@ -275,105 +298,107 @@ export default function AddTransactionSection({
       </section>
 
       {/* Category dialog */}
-      {isModalOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4"
-          onClick={() => setIsModalOpen(false)}
-        >
+      {isModalOpen &&
+        createPortal(
           <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="category-dialog-title"
-            className="w-full max-w-xl max-h-[85vh] flex flex-col rounded-xl border border-slate-700 bg-slate-900 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
+            className="fixed -inset-16 z-[100] flex items-center justify-center bg-black/70 p-20 backdrop-blur-sm"
+            onClick={() => setIsModalOpen(false)}
           >
-            <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800">
-              <div>
-                <h3
-                  id="category-dialog-title"
-                  className="text-sm font-semibold text-slate-100"
-                >
-                  Choose a category
-                </h3>
-                <p className="text-xs text-slate-400 mt-0.5">
-                  Showing {txType === "expense" ? "expense" : "income"}{" "}
-                  categories
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setIsModalOpen(false)}
-                aria-label="Close"
-                autoFocus
-                className={`p-1.5 rounded-md text-slate-400 hover:text-white hover:bg-slate-800 transition-colors ${focusRing}`}
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-
-            <div className="p-5 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
-              {/* No category */}
-              <button
-                type="button"
-                onClick={() => {
-                  setSelectedCategory(null);
-                  setIsModalOpen(false);
-                }}
-                aria-pressed={selectedCategory === null}
-                className={`flex flex-col items-center p-3 rounded-lg border text-center transition-colors ${focusRing} ${
-                  selectedCategory === null
-                    ? "bg-blue-500/10 border-blue-500 text-white"
-                    : "bg-slate-950 border-slate-800 hover:border-slate-600 text-slate-300"
-                }`}
-              >
-                <span className="h-10 w-10 rounded-lg bg-slate-800 text-slate-400 flex items-center justify-center mb-2">
-                  <Ban className="h-5 w-5" />
-                </span>
-                <span className="text-xs font-medium leading-tight">
-                  No category
-                </span>
-              </button>
-
-              {filteredCategories.map((cat) => {
-                const IconComponent = getCategoryIcon(cat.name);
-                const isSelected = selectedCategory?.id === cat.id;
-                return (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    onClick={() => {
-                      setSelectedCategory(cat);
-                      setIsModalOpen(false);
-                    }}
-                    aria-pressed={isSelected}
-                    className={`flex flex-col items-center p-3 rounded-lg border text-center transition-colors ${focusRing} ${
-                      isSelected
-                        ? "bg-blue-500/10 border-blue-500 text-white"
-                        : "bg-slate-950 border-slate-800 hover:border-slate-600 text-slate-200"
-                    }`}
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="category-dialog-title"
+              className="w-full max-w-xl max-h-[85vh] flex flex-col rounded-xl border border-slate-700 bg-slate-900 shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800">
+                <div>
+                  <h3
+                    id="category-dialog-title"
+                    className="text-sm font-semibold text-slate-100"
                   >
-                    <span
-                      className="h-10 w-10 rounded-lg flex items-center justify-center mb-2 text-white"
-                      style={{ backgroundColor: cat.color || "#3b82f6" }}
-                    >
-                      <IconComponent className="h-5 w-5" />
-                    </span>
-                    <span className="text-xs font-medium leading-tight line-clamp-2">
-                      {cat.name}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
+                    Choose a category
+                  </h3>
+                  <p className="text-xs text-slate-400 mt-0.5">
+                    Showing {txType === "expense" ? "expense" : "income"}{" "}
+                    categories
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsModalOpen(false)}
+                  aria-label="Close"
+                  autoFocus
+                  className={`p-1.5 rounded-md text-slate-400 hover:text-white hover:bg-slate-800 transition-colors ${focusRing}`}
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
 
-            {filteredCategories.length === 0 && (
-              <p className="px-5 pb-5 text-sm text-slate-500 text-center">
-                No {txType} categories yet.
-              </p>
-            )}
-          </div>
-        </div>
-      )}
+              <div className="p-5 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                {/* No category */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedCategory(null);
+                    setIsModalOpen(false);
+                  }}
+                  aria-pressed={selectedCategory === null}
+                  className={`flex flex-col items-center p-3 rounded-lg border text-center transition-colors ${focusRing} ${
+                    selectedCategory === null
+                      ? "bg-blue-500/10 border-blue-500 text-white"
+                      : "bg-slate-950 border-slate-800 hover:border-slate-600 text-slate-300"
+                  }`}
+                >
+                  <span className="h-10 w-10 rounded-lg bg-slate-800 text-slate-400 flex items-center justify-center mb-2">
+                    <Ban className="h-5 w-5" />
+                  </span>
+                  <span className="text-xs font-medium leading-tight">
+                    No category
+                  </span>
+                </button>
+
+                {filteredCategories.map((cat) => {
+                  const IconComponent = getCategoryIcon(cat.name);
+                  const isSelected = selectedCategory?.id === cat.id;
+                  return (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      onClick={() => {
+                        setSelectedCategory(cat);
+                        setIsModalOpen(false);
+                      }}
+                      aria-pressed={isSelected}
+                      className={`flex flex-col items-center p-3 rounded-lg border text-center transition-colors ${focusRing} ${
+                        isSelected
+                          ? "bg-blue-500/10 border-blue-500 text-white"
+                          : "bg-slate-950 border-slate-800 hover:border-slate-600 text-slate-200"
+                      }`}
+                    >
+                      <span
+                        className="h-10 w-10 rounded-lg flex items-center justify-center mb-2 text-white"
+                        style={{ backgroundColor: cat.color || "#3b82f6" }}
+                      >
+                        <IconComponent className="h-5 w-5" />
+                      </span>
+                      <span className="text-xs font-medium leading-tight line-clamp-2">
+                        {cat.name}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {filteredCategories.length === 0 && (
+                <p className="px-5 pb-5 text-sm text-slate-500 text-center">
+                  No {txType} categories yet.
+                </p>
+              )}
+            </div>
+          </div>,
+          document.body,
+        )}
     </>
   );
 }

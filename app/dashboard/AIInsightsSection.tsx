@@ -5,6 +5,7 @@ import { useState, useTransition } from "react";
 import type { ReactNode } from "react";
 import { Sparkles, RefreshCw, AlertCircle } from "lucide-react";
 import { generateFinancialInsights } from "./ai-actions";
+import { toast } from "sonner";
 
 /* ------------------------------------------------------------------ */
 /* Tiny, safe formatter for the model's reply.                         */
@@ -144,16 +145,15 @@ export default function AIInsightsSection() {
         const result = await generateFinancialInsights();
         if (!result.success) {
           setError(result.error);
+          toast.error(result.error);
           return;
         }
         setInsight(result.insight);
         setGeneratedAt(new Date());
+        toast.success("Insights generated");
       } catch (err) {
-        setError(
-          err instanceof Error && err.message
-            ? err.message
-            : "Failed to generate insights. Please try again.",
-        );
+        setError("Failed to generate insights. Please try again.");
+        toast.error("Failed to generate insights. Please try again.");
       }
     });
   };

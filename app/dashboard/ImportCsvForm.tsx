@@ -1,7 +1,8 @@
 // app/dashboard/ImportCsvForm.tsx
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
+import { toast } from "sonner";
 import { Upload, CheckCircle2, AlertCircle, Download } from "lucide-react";
 import { importTransactionsCSV } from "./csv-actions";
 import type { ImportState } from "./csv-actions";
@@ -20,6 +21,12 @@ export default function ImportCsvForm() {
     initialState,
   );
   const [clientError, setClientError] = useState<string | null>(null);
+
+  // Short toast for the outcome; row-level details stay in the panel below the file picker
+  useEffect(() => {
+    if (state.status === "success") toast.success(state.message);
+    else if (state.status === "error") toast.error(state.message);
+  }, [state]);
 
   const onFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];

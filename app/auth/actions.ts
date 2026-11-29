@@ -170,8 +170,17 @@ export async function signUpAccount(formData: FormData): Promise<AuthResult> {
     // treats them as new users and actually sends a verification email.
     const authEmail = taken.length === 0 ? email : makeAlias(email);
 
-    const origin =
-      process.env.NEXT_PUBLIC_SITE_URL || (await headers()).get("origin") || "";
+    // The link in the email must point at the stable production domain. A per-deployment
+    // URL (like finsight-abc123-team.vercel.app) is protected by Vercel and shows its login.
+    const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+    const origin = (
+      process.env.NEXT_PUBLIC_SITE_URL ||
+      (productionHost ? `https://${productionHost}` : "") ||
+      (process.env.NODE_ENV !== "production"
+        ? (await headers()).get("origin")
+        : "") ||
+      ""
+    ).replace(/\/+$/, "");
 
     const { error } = await statelessClient().auth.signUp({
       email: authEmail,

@@ -12,6 +12,7 @@ import {
   LogOut,
 } from "lucide-react";
 import { logout } from "./actions";
+import { useDashboardNav } from "./NavigationProvider";
 
 const NAV_ITEMS = [
   { id: "overview", label: "Overview", icon: LayoutDashboard },
@@ -38,13 +39,25 @@ function Brand() {
 
 export default function DashboardSidebar() {
   const searchParams = useSearchParams();
-  const activeTab = searchParams.get("tab") || "overview";
+  const { pendingTab, navigate } = useDashboardNav();
+  const currentTab = searchParams.get("tab") || "overview";
+  // Highlight the tab being opened immediately, before its data has arrived
+  const activeTab = pendingTab ?? currentTab;
 
   // Keep the current period filters when switching tabs
   const hrefFor = (tabName: string) => {
     const params = new URLSearchParams(searchParams.toString());
     params.set("tab", tabName);
     return `/dashboard?${params.toString()}`;
+  };
+
+  const handleNav = (e: React.MouseEvent, id: string) => {
+    // Let the browser handle new-tab / modified clicks normally
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0)
+      return;
+    e.preventDefault();
+    if (id === currentTab) return;
+    navigate(hrefFor(id), id);
   };
 
   return (
@@ -64,6 +77,7 @@ export default function DashboardSidebar() {
                   key={id}
                   href={hrefFor(id)}
                   scroll={false}
+                  onClick={(e) => handleNav(e, id)}
                   aria-current={isActive ? "page" : undefined}
                   className={`group relative flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-400 ${
                     isActive
@@ -126,6 +140,7 @@ export default function DashboardSidebar() {
                 key={id}
                 href={hrefFor(id)}
                 scroll={false}
+                onClick={(e) => handleNav(e, id)}
                 aria-current={isActive ? "page" : undefined}
                 className={`flex items-center gap-2 whitespace-nowrap px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                   isActive

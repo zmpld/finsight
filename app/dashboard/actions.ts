@@ -18,6 +18,23 @@ const DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
 // Plain decimal only: rejects "1e5", "0x10", "Infinity", "+5", " 5 " etc.
 const AMOUNT_REGEX = /^\d{1,10}(\.\d{1,2})?$/;
 
+export type ActionResult = { success: true } | { error: string };
+
+// Errors that are safe to show to the user. Anything else is logged and replaced with a
+// generic message. (Next.js hides thrown error text in production, so actions RETURN errors.)
+class UserError extends Error {}
+
+async function run(fn: () => Promise<void>): Promise<ActionResult> {
+  try {
+    await fn();
+    return { success: true };
+  } catch (err) {
+    if (err instanceof UserError) return { error: err.message };
+    console.error("Action failed:", err);
+    return { error: "Something went wrong. Please try again." };
+  }
+}
+
 async function requireUser() {
   const supabase = await createClient();
   // getUser() re-validates the token with Supabase (never trust getSession on the server)
@@ -25,9 +42,11 @@ async function requireUser() {
     data: { user },
     error,
   } = await supabase.auth.getUser();
-  if (error || !user) throw new Error("Unauthorized");
+  if (error || !user)
+    throw new UserError("Your session has expired. Please sign in again.");
   // Defense in depth: this id is interpolated into a PostgREST filter below
-  if (!UUID_REGEX.test(user.id)) throw new Error("Unauthorized");
+  if (!UUID_REGEX.test(user.id))
+    throw new UserError("Your session has expired. Please sign in again.");
   return { supabase, user };
 }
 
@@ -56,10 +75,10 @@ function parseTransactionForm(formData: FormData) {
   const rawDate = String(formData.get("transaction_date") ?? "").trim();
 
   if (!description) {
-    throw new Error("Description is required");
+    throw new UserError("Description is required");
   }
   if (description.length > MAX_DESCRIPTION_LENGTH) {
-    throw new Error(
+    throw new UserError(
       `Description must be ${MAX_DESCRIPTION_LENGTH} characters or less`,
     );
   }
@@ -71,17 +90,17 @@ function parseTransactionForm(formData: FormData) {
     amount <= 0 ||
     amount > MAX_AMOUNT
   ) {
-    throw new Error(
+    throw new UserError(
       "Amount must be a valid positive number with up to 2 decimals",
     );
   }
 
   if (type !== "income" && type !== "expense") {
-    throw new Error("Type must be income or expense");
+    throw new UserError("Type must be income or expense");
   }
 
   if (rawCategoryId && !UUID_REGEX.test(rawCategoryId)) {
-    throw new Error("Invalid category selected");
+    throw new UserError("Invalid category selected");
   }
 
   const fallbackDate = new Date().toLocaleDateString("en-CA", {
@@ -90,7 +109,7 @@ function parseTransactionForm(formData: FormData) {
   const transaction_date = rawDate || fallbackDate;
 
   if (!isValidDateString(transaction_date)) {
-    throw new Error("Invalid transaction date");
+    throw new UserError("Invalid transaction date");
   }
 
   return {
@@ -118,96 +137,108 @@ async function verifyCategoryOwnership(
     .maybeSingle();
 
   if (error || !category) {
-    throw new Error("Selected category is invalid or inaccessible");
+    throw new UserError("Selected category is invalid or inaccessible");
   }
 
   if (category.type !== expectedType) {
-    throw new Error("Category type does not match transaction type");
+    throw new UserError("Category type does not match transaction type");
   }
 }
 
-export async function addTransaction(formData: FormData) {
-  const { supabase, user } = await requireUser();
-  const payload = parseTransactionForm(formData);
+export async function addTransaction(
+  formData: FormData,
+): Promise<ActionResult> {
+  return run(async () => {
+    const { supabase, user } = await requireUser();
+    const payload = parseTransactionForm(formData);
 
-  await verifyCategoryOwnership(
-    supabase,
-    user.id,
-    payload.category_id,
-    payload.type,
-  );
+    await verifyCategoryOwnership(
+      supabase,
+      user.id,
+      payload.category_id,
+      payload.type,
+    );
 
-  const { error } = await supabase.from("transactions").insert({
-    user_id: user.id,
-    ...payload,
+    const { error } = await supabase.from("transactions").insert({
+      user_id: user.id,
+      ...payload,
+    });
+
+    if (error) {
+      console.error("Failed to add transaction:", error.message);
+      throw new UserError("Failed to add transaction. Please try again.");
+    }
+
+    revalidatePath("/dashboard");
   });
-
-  if (error) {
-    console.error("Failed to add transaction:", error.message);
-    throw new Error("Failed to add transaction. Please try again.");
-  }
-
-  revalidatePath("/dashboard");
 }
 
-export async function updateTransaction(formData: FormData) {
-  const { supabase, user } = await requireUser();
-  const id = String(formData.get("id") ?? "").trim();
-  if (!id || !UUID_REGEX.test(id)) {
-    throw new Error("Valid transaction ID is required");
-  }
+export async function updateTransaction(
+  formData: FormData,
+): Promise<ActionResult> {
+  return run(async () => {
+    const { supabase, user } = await requireUser();
+    const id = String(formData.get("id") ?? "").trim();
+    if (!id || !UUID_REGEX.test(id)) {
+      throw new UserError("Valid transaction ID is required");
+    }
 
-  const payload = parseTransactionForm(formData);
+    const payload = parseTransactionForm(formData);
 
-  await verifyCategoryOwnership(
-    supabase,
-    user.id,
-    payload.category_id,
-    payload.type,
-  );
+    await verifyCategoryOwnership(
+      supabase,
+      user.id,
+      payload.category_id,
+      payload.type,
+    );
 
-  const { data, error } = await supabase
-    .from("transactions")
-    .update(payload)
-    .eq("id", id)
-    .eq("user_id", user.id)
-    .select("id");
+    const { data, error } = await supabase
+      .from("transactions")
+      .update(payload)
+      .eq("id", id)
+      .eq("user_id", user.id)
+      .select("id");
 
-  if (error) {
-    console.error("Failed to update transaction:", error.message);
-    throw new Error("Failed to update transaction. Please try again.");
-  }
-  // Nothing matched: wrong id or not the caller's row
-  if (!data || data.length === 0) {
-    throw new Error("Transaction not found");
-  }
+    if (error) {
+      console.error("Failed to update transaction:", error.message);
+      throw new UserError("Failed to update transaction. Please try again.");
+    }
+    // Nothing matched: wrong id or not the caller's row
+    if (!data || data.length === 0) {
+      throw new UserError("Transaction not found");
+    }
 
-  revalidatePath("/dashboard");
+    revalidatePath("/dashboard");
+  });
 }
 
-export async function deleteTransaction(formData: FormData) {
-  const { supabase, user } = await requireUser();
-  const id = String(formData.get("id") ?? "").trim();
-  if (!id || !UUID_REGEX.test(id)) {
-    throw new Error("Valid transaction ID is required");
-  }
+export async function deleteTransaction(
+  formData: FormData,
+): Promise<ActionResult> {
+  return run(async () => {
+    const { supabase, user } = await requireUser();
+    const id = String(formData.get("id") ?? "").trim();
+    if (!id || !UUID_REGEX.test(id)) {
+      throw new UserError("Valid transaction ID is required");
+    }
 
-  const { data, error } = await supabase
-    .from("transactions")
-    .delete()
-    .eq("id", id)
-    .eq("user_id", user.id)
-    .select("id");
+    const { data, error } = await supabase
+      .from("transactions")
+      .delete()
+      .eq("id", id)
+      .eq("user_id", user.id)
+      .select("id");
 
-  if (error) {
-    console.error("Failed to delete transaction:", error.message);
-    throw new Error("Failed to delete transaction. Please try again.");
-  }
-  if (!data || data.length === 0) {
-    throw new Error("Transaction not found");
-  }
+    if (error) {
+      console.error("Failed to delete transaction:", error.message);
+      throw new UserError("Failed to delete transaction. Please try again.");
+    }
+    if (!data || data.length === 0) {
+      throw new UserError("Transaction not found");
+    }
 
-  revalidatePath("/dashboard");
+    revalidatePath("/dashboard");
+  });
 }
 
 export async function logout() {

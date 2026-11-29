@@ -1,8 +1,9 @@
 // app/dashboard/TimeframeFilter.tsx
 "use client";
 
-import { useState, useTransition } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { useDashboardNav } from "./NavigationProvider";
 import { Calendar, ChevronDown, ArrowRight } from "lucide-react";
 import { formatMonthLabel } from "@/utils/date-format";
 
@@ -16,9 +17,9 @@ export default function TimeframeFilter({
 }: {
   currentMonth: string;
 }) {
-  const router = useRouter();
   const searchParams = useSearchParams();
-  const [isPending, startTransition] = useTransition();
+  // Shared navigation: shows the tab skeleton while the new period loads
+  const { navigate: goTo, isPending } = useDashboardNav();
 
   const currentPeriod = searchParams.get("period") || currentMonth;
   const currentStart = searchParams.get("start") || "";
@@ -54,9 +55,10 @@ export default function TimeframeFilter({
     ["period", "start", "end"].forEach((k) => params.delete(k));
     mutate(params);
     const qs = params.toString();
-    startTransition(() => {
-      router.push(`/dashboard${qs ? `?${qs}` : ""}`);
-    });
+    goTo(
+      `/dashboard${qs ? `?${qs}` : ""}`,
+      searchParams.get("tab") || "overview",
+    );
   };
 
   const handlePresetChange = (e: React.ChangeEvent<HTMLSelectElement>) => {

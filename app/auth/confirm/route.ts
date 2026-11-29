@@ -11,12 +11,11 @@ export async function GET(request: NextRequest) {
   const tokenHash = searchParams.get("token_hash");
   const type = searchParams.get("type") as EmailOtpType | null;
 
-  // Only allow same-site relative redirects (blocks open-redirect tricks like //evil.com)
-  const rawNext = searchParams.get("next") ?? "/dashboard";
-  const next =
-    rawNext.startsWith("/") && !rawNext.startsWith("//")
-      ? rawNext
-      : "/dashboard";
+  // Always land on the same clean URL: no tokens, no hash, no open-redirect surface
+  const home = request.nextUrl.clone();
+  home.pathname = "/";
+  home.search = "";
+  home.hash = "";
 
   if (tokenHash && type && ALLOWED_TYPES.includes(type)) {
     const supabase = await createClient();
@@ -24,16 +23,19 @@ export async function GET(request: NextRequest) {
       type,
       token_hash: tokenHash,
     });
+
     if (!error) {
-      const url = request.nextUrl.clone();
-      url.pathname = next;
-      url.search = "";
-      return NextResponse.redirect(url);
+      // The email is now confirmed. End the temporary session so the person signs in
+      // explicitly. "local" only clears this browser, never the user's other devices.
+      await supabase.auth.signOut({ scope: "local" });
+      home.search = "?confirmed=1";
+      return NextResponse.redirect(home);
     }
   }
 
-  const url = request.nextUrl.clone();
-  url.pathname = "/login";
-  url.search = "?error=confirm_failed";
-  return NextResponse.redirect(url);
+  const login = request.nextUrl.clone();
+  login.pathname = "/login";
+  login.search = "?error=confirm_failed";
+  login.hash = "";
+  return NextResponse.redirect(login);
 }

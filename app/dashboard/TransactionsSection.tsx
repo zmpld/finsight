@@ -4,6 +4,7 @@
 import { useState, useTransition, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { deleteTransaction, updateTransaction } from "./actions";
+import { toast } from "sonner";
 import {
   Pencil,
   Trash2,
@@ -146,7 +147,7 @@ export default function TransactionsSection({
     setEditDate(t.transaction_date || "");
   };
 
-  const handleSaveEdit = async (id: string) => {
+  const handleSaveEdit = (id: string) => {
     const formData = new FormData();
     formData.append("id", id);
     formData.append("description", editDesc);
@@ -155,20 +156,30 @@ export default function TransactionsSection({
     formData.append("category_id", editCatId);
     formData.append("transaction_date", editDate);
 
-    await updateTransaction(formData);
-    setEditingId(null);
-    startTransition(() => {
+    startTransition(async () => {
+      const res = await updateTransaction(formData);
+      if ("error" in res) {
+        toast.error(res.error);
+        return;
+      }
+      setEditingId(null);
+      toast.success("Transaction updated");
       router.refresh();
     });
   };
 
-  const handleDelete = async (id: string) => {
+  const handleDelete = (id: string) => {
     const formData = new FormData();
     formData.append("id", id);
 
-    await deleteTransaction(formData);
-    setConfirmDeleteId(null);
-    startTransition(() => {
+    startTransition(async () => {
+      const res = await deleteTransaction(formData);
+      if ("error" in res) {
+        toast.error(res.error);
+        return;
+      }
+      setConfirmDeleteId(null);
+      toast.success("Transaction deleted");
       router.refresh();
     });
   };

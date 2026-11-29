@@ -5,6 +5,7 @@ import { useState, useTransition, useEffect } from "react";
 import type { ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { updateProfile, updatePassword, deleteAccount } from "./actions";
+import { toast } from "sonner";
 import {
   User,
   Lock,
@@ -201,9 +202,9 @@ export default function SettingsSection({
     startProfile(async () => {
       const res = await updateProfile(formData);
       if (res?.error) {
-        setProfileMessage({ type: "error", text: res.error });
+        toast.error(res.error);
       } else {
-        setProfileMessage({ type: "success", text: "Profile updated." });
+        toast.success("Profile updated");
         router.refresh();
       }
     });
@@ -235,11 +236,10 @@ export default function SettingsSection({
     startPassword(async () => {
       const res = await updatePassword(formData);
       if (res?.error) {
-        setPasswordMessage({ type: "error", text: res.error });
+        toast.error(res.error);
       } else {
-        setPasswordMessage({
-          type: "success",
-          text: "Password updated. Your other devices have been signed out.",
+        toast.success("Password updated", {
+          description: "Your other devices have been signed out.",
         });
         setCurrentPassword("");
         setNewPassword("");
@@ -265,6 +265,7 @@ export default function SettingsSection({
       if (res?.error) {
         setDeleteError(res.error);
       } else {
+        toast.success("Your account was deleted");
         router.replace("/login");
         router.refresh();
       }
