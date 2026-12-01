@@ -3,7 +3,7 @@
 
 function Sk({ className = "" }: { className?: string }) {
   return (
-    <div className={`animate-pulse rounded-md bg-slate-800/70 ${className}`} />
+    <div className={`animate-pulse rounded-md bg-sage-200/70 ${className}`} />
   );
 }
 
@@ -16,7 +16,7 @@ function SkPanel({
 }) {
   return (
     <div
-      className={`rounded-xl border border-slate-800 bg-slate-900/60 ${className}`}
+      className={`rounded-xl border border-sage-200 glass bg-surface/60 ${className}`}
     >
       {children}
     </div>
@@ -25,7 +25,7 @@ function SkPanel({
 
 function SkPanelHeader() {
   return (
-    <div className="flex items-center gap-3 border-b border-slate-800 px-5 py-4">
+    <div className="flex items-center gap-3 border-b border-sage-200 px-5 py-4">
       <Sk className="h-9 w-9 rounded-lg" />
       <div className="space-y-2">
         <Sk className="h-3.5 w-40" />
@@ -103,6 +103,18 @@ function Overview() {
       </div>
       <SkPanel>
         <SkPanelHeader />
+        <div className="space-y-4 p-5">
+          <Sk className="h-9 w-3/4" />
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+            {[0, 1, 2, 3].map((i) => (
+              <Sk key={i} className="h-16 w-full" />
+            ))}
+          </div>
+          <Sk className="h-64 w-full" />
+        </div>
+      </SkPanel>
+      <SkPanel>
+        <SkPanelHeader />
         <div className="p-5">
           <Sk className="h-72 w-full" />
         </div>
@@ -118,6 +130,18 @@ function Analytics() {
         <Sk className="h-6 w-52" />
         <Sk className="h-3.5 w-80" />
       </div>
+      <SkPanel>
+        <SkPanelHeader />
+        <div className="space-y-4 p-5">
+          <Sk className="h-9 w-3/4" />
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+            {[0, 1, 2, 3].map((i) => (
+              <Sk key={i} className="h-16 w-full" />
+            ))}
+          </div>
+          <Sk className="h-64 w-full" />
+        </div>
+      </SkPanel>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         {[0, 1, 2].map((i) => (
           <SkPanel key={i} className="flex items-center justify-between p-4">
@@ -132,7 +156,7 @@ function Analytics() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {[0, 1].map((i) => (
           <SkPanel key={i}>
-            <div className="space-y-2 border-b border-slate-800 px-5 py-4">
+            <div className="space-y-2 border-b border-sage-200 px-5 py-4">
               <Sk className="h-3.5 w-40" />
               <Sk className="h-3 w-56" />
             </div>
@@ -148,7 +172,7 @@ function Analytics() {
         ))}
       </div>
       <SkPanel>
-        <div className="space-y-2 border-b border-slate-800 px-5 py-4">
+        <div className="space-y-2 border-b border-sage-200 px-5 py-4">
           <Sk className="h-3.5 w-36" />
           <Sk className="h-3 w-72" />
         </div>
@@ -189,7 +213,7 @@ function Budgets() {
         </SkPanel>
         <SkPanel className="xl:col-span-2">
           <SkPanelHeader />
-          <div className="divide-y divide-slate-800/70">
+          <div className="divide-y divide-sage-200/70">
             {[0, 1, 2, 3].map((i) => (
               <div key={i} className="space-y-3 px-5 py-4">
                 <div className="flex justify-between">
@@ -233,18 +257,18 @@ function Transactions() {
         </SkPanel>
       </div>
       <SkPanel className="lg:col-span-2">
-        <div className="flex items-start justify-between gap-4 border-b border-slate-800 px-5 py-4">
+        <div className="flex items-start justify-between gap-4 border-b border-sage-200 px-5 py-4">
           <div className="space-y-2">
             <Sk className="h-3.5 w-32" />
             <Sk className="h-3 w-64" />
           </div>
           <Sk className="h-6 w-14" />
         </div>
-        <div className="flex gap-3 border-b border-slate-800 px-5 py-4">
+        <div className="flex gap-3 border-b border-sage-200 px-5 py-4">
           <Sk className="h-10 flex-1" />
           <Sk className="h-10 w-36" />
         </div>
-        <div className="divide-y divide-slate-800/70">
+        <div className="divide-y divide-sage-200/70">
           {[0, 1, 2, 3, 4, 5].map((i) => (
             <SkRow key={i} />
           ))}

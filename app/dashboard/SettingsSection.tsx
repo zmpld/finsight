@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { updateProfile, updatePassword, deleteAccount } from "./actions";
 import { toast } from "sonner";
+import { ThemeToggle, useTheme } from "../_components/theme";
 import {
   User,
   Lock,
@@ -15,14 +16,15 @@ import {
   Eye,
   EyeOff,
   AlertCircle,
+  Palette,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 const inputClass =
-  "w-full rounded-lg bg-slate-950 border border-slate-700/80 px-3 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors disabled:text-slate-500 disabled:cursor-not-allowed";
-const labelClass = "block text-sm font-medium text-slate-300 mb-1.5";
+  "w-full rounded-lg bg-sage-50 border border-sage-300/80 px-3 py-2.5 text-sm text-sage-900 placeholder:text-sage-500 focus:outline-none focus:border-matcha-500 focus:ring-1 focus:ring-matcha-500 transition-colors disabled:text-sage-500 disabled:cursor-not-allowed";
+const labelClass = "block text-sm font-medium text-sage-700 mb-1.5";
 const focusRing =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400";
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-matcha-400";
 
 type Message = { type: "success" | "error"; text: string } | null;
 
@@ -38,23 +40,23 @@ function PanelHeader({
   tone?: "neutral" | "danger";
 }) {
   return (
-    <header className="flex items-center gap-3 px-5 py-4 border-b border-slate-800">
+    <header className="flex items-center gap-3 px-5 py-4 border-b border-sage-200">
       <div
         className={`h-9 w-9 shrink-0 rounded-lg flex items-center justify-center ${
           tone === "danger"
-            ? "bg-red-500/10 text-red-400"
-            : "bg-slate-800 text-slate-300"
+            ? "bg-red-500/10 text-red-700"
+            : "bg-sage-200 text-sage-700"
         }`}
       >
         <Icon className="h-[18px] w-[18px]" />
       </div>
       <div>
         <h3
-          className={`text-sm font-semibold ${tone === "danger" ? "text-red-400" : "text-slate-100"}`}
+          className={`text-sm font-semibold ${tone === "danger" ? "text-red-700" : "text-sage-900"}`}
         >
           {title}
         </h3>
-        <p className="text-xs text-slate-400 mt-0.5">{description}</p>
+        <p className="text-xs text-sage-600 mt-0.5">{description}</p>
       </div>
     </header>
   );
@@ -68,8 +70,8 @@ function Notice({ message }: { message: Message }) {
       role={ok ? "status" : "alert"}
       className={`rounded-lg border px-3.5 py-2.5 text-sm flex items-start gap-2.5 ${
         ok
-          ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
-          : "border-red-500/30 bg-red-500/10 text-red-300"
+          ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-800"
+          : "border-red-500/30 bg-red-500/10 text-red-800"
       }`}
     >
       {ok ? (
@@ -125,7 +127,7 @@ function PasswordField({
               : `Show ${label.toLowerCase()}`
           }
           aria-pressed={visible}
-          className={`absolute inset-y-0 right-0 flex items-center px-3 text-slate-400 hover:text-slate-200 transition-colors ${focusRing}`}
+          className={`absolute inset-y-0 right-0 flex items-center px-3 text-sage-600 hover:text-sage-800 transition-colors ${focusRing}`}
         >
           {visible ? (
             <EyeOff className="h-4 w-4" />
@@ -134,7 +136,7 @@ function PasswordField({
           )}
         </button>
       </div>
-      {hint && <p className="text-xs text-slate-500 mt-1.5">{hint}</p>}
+      {hint && <p className="text-xs text-sage-500 mt-1.5">{hint}</p>}
     </div>
   );
 }
@@ -149,6 +151,7 @@ export default function SettingsSection({
   contactEmail?: string;
 }) {
   const router = useRouter();
+  const { theme } = useTheme();
 
   // Whether this account signs in with a password (the server re-checks this)
   const usesPassword =
@@ -281,13 +284,13 @@ export default function SettingsSection({
         <h2 className="text-xl font-semibold tracking-tight">
           Account settings
         </h2>
-        <p className="text-sm text-slate-400 mt-1">
+        <p className="text-sm text-sage-600 mt-1">
           Manage your profile, password and account.
         </p>
       </div>
 
       {/* Profile */}
-      <section className="rounded-xl border border-slate-800 bg-slate-900/60">
+      <section className="rounded-xl border border-sage-200 glass bg-surface/60">
         <PanelHeader
           icon={User}
           title="Profile"
@@ -306,7 +309,7 @@ export default function SettingsSection({
                 value={contactEmail || user.email || ""}
                 className={inputClass}
               />
-              <p className="text-xs text-slate-500 mt-1.5">
+              <p className="text-xs text-sage-500 mt-1.5">
                 Your email can’t be changed here.
               </p>
             </div>
@@ -346,7 +349,7 @@ export default function SettingsSection({
             <button
               type="submit"
               disabled={profilePending}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-sm font-semibold text-white transition-colors disabled:opacity-50 ${focusRing}`}
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-matcha-600 hover:bg-matcha-700 text-sm font-semibold text-white transition-colors disabled:opacity-50 ${focusRing}`}
             >
               {profilePending && <Loader2 className="h-4 w-4 animate-spin" />}
               Save changes
@@ -355,8 +358,28 @@ export default function SettingsSection({
         </form>
       </section>
 
+      {/* Appearance */}
+      <section className="glass rounded-xl border border-sage-200 bg-surface/60">
+        <PanelHeader
+          icon={Palette}
+          title="Appearance"
+          description="Choose how Finsight looks on this device."
+        />
+        <div className="flex items-center justify-between gap-6 p-5">
+          <div>
+            <p className="text-sm font-medium text-sage-900">Dark mode</p>
+            <p className="mt-0.5 text-sm text-sage-600">
+              {theme === "dark"
+                ? "Using the dark blue theme. Switch off for the light matcha theme."
+                : "Using the light matcha theme. Switch on for the dark blue theme."}
+            </p>
+          </div>
+          <ThemeToggle />
+        </div>
+      </section>
+
       {/* Password */}
-      <section className="rounded-xl border border-slate-800 bg-slate-900/60">
+      <section className="rounded-xl border border-sage-200 glass bg-surface/60">
         <PanelHeader
           icon={Lock}
           title="Password"
@@ -388,9 +411,9 @@ export default function SettingsSection({
                 autoComplete="new-password"
                 hint={
                   confirmPassword.length === 0 ? undefined : passwordsMatch ? (
-                    <span className="text-emerald-400">Passwords match.</span>
+                    <span className="text-emerald-700">Passwords match.</span>
                   ) : (
-                    <span className="text-red-400">
+                    <span className="text-red-700">
                       Passwords don’t match yet.
                     </span>
                   )
@@ -404,7 +427,7 @@ export default function SettingsSection({
               <button
                 type="submit"
                 disabled={passwordPending}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-sm font-semibold text-white transition-colors disabled:opacity-50 ${focusRing}`}
+                className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-matcha-600 hover:bg-matcha-700 text-sm font-semibold text-white transition-colors disabled:opacity-50 ${focusRing}`}
               >
                 {passwordPending && (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -414,7 +437,7 @@ export default function SettingsSection({
             </div>
           </form>
         ) : (
-          <p className="p-5 text-sm text-slate-400">
+          <p className="p-5 text-sm text-sage-600">
             Your account doesn’t sign in with a password, so there is nothing to
             change here.
           </p>
@@ -422,7 +445,7 @@ export default function SettingsSection({
       </section>
 
       {/* Danger zone */}
-      <section className="rounded-xl border border-red-500/30 bg-slate-900/60">
+      <section className="rounded-xl border border-red-500/30 glass bg-surface/60">
         <PanelHeader
           icon={AlertTriangle}
           tone="danger"
@@ -430,14 +453,14 @@ export default function SettingsSection({
           description="Permanently remove your account and all of your data."
         />
         <div className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <p className="text-sm text-slate-400 max-w-md">
+          <p className="text-sm text-sage-600 max-w-md">
             Your transactions, budgets and categories are deleted for good. This
             can’t be undone.
           </p>
           <button
             type="button"
             onClick={() => setShowDeleteModal(true)}
-            className={`shrink-0 px-4 py-2 rounded-lg border border-red-500/40 text-sm font-semibold text-red-400 hover:bg-red-600 hover:text-white hover:border-red-600 transition-colors ${focusRing}`}
+            className={`shrink-0 px-4 py-2 rounded-lg border border-red-500/40 text-sm font-semibold text-red-700 hover:bg-red-600 hover:text-white hover:border-red-600 transition-colors ${focusRing}`}
           >
             Delete account
           </button>
@@ -447,7 +470,7 @@ export default function SettingsSection({
       {/* Confirmation dialog */}
       {showDeleteModal && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-sage-900/35 backdrop-blur-sm p-4"
           onClick={() => !deletePending && closeDeleteModal()}
         >
           <form
@@ -457,20 +480,20 @@ export default function SettingsSection({
             aria-describedby="delete-desc"
             onSubmit={handleDeleteAccount}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-xl border border-red-500/40 bg-slate-900 p-6 space-y-5 shadow-2xl"
+            className="w-full max-w-md rounded-xl border border-red-500/40 bg-surface/80 backdrop-blur-xl p-6 space-y-5 shadow-2xl"
           >
             <div className="flex items-start gap-3">
-              <div className="h-10 w-10 shrink-0 rounded-lg bg-red-500/10 text-red-400 flex items-center justify-center">
+              <div className="h-10 w-10 shrink-0 rounded-lg bg-red-500/10 text-red-700 flex items-center justify-center">
                 <AlertTriangle className="h-5 w-5" />
               </div>
               <div>
                 <h3
                   id="delete-title"
-                  className="text-base font-semibold text-white"
+                  className="text-base font-semibold text-sage-900"
                 >
                   Delete your account?
                 </h3>
-                <p id="delete-desc" className="text-sm text-slate-400 mt-1">
+                <p id="delete-desc" className="text-sm text-sage-600 mt-1">
                   All of your data will be permanently removed. This can’t be
                   undone.
                 </p>
@@ -491,7 +514,7 @@ export default function SettingsSection({
             <div>
               <label htmlFor="delete-confirm" className={labelClass}>
                 Type{" "}
-                <span className="font-mono font-semibold text-red-400">
+                <span className="font-mono font-semibold text-red-700">
                   DELETE
                 </span>{" "}
                 to confirm
@@ -508,7 +531,7 @@ export default function SettingsSection({
             </div>
 
             {deleteError && (
-              <p role="alert" className="text-sm text-red-400">
+              <p role="alert" className="text-sm text-red-700">
                 {deleteError}
               </p>
             )}
@@ -518,14 +541,14 @@ export default function SettingsSection({
                 type="button"
                 onClick={closeDeleteModal}
                 disabled={deletePending}
-                className={`px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm font-medium text-slate-200 transition-colors disabled:opacity-50 ${focusRing}`}
+                className={`px-4 py-2 rounded-lg bg-sage-200 hover:bg-sage-300 text-sm font-medium text-sage-800 transition-colors disabled:opacity-50 ${focusRing}`}
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={deletePending || deleteConfirmText !== "DELETE"}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-sm font-semibold text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${focusRing}`}
+                className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-sm font-semibold text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${focusRing}`}
               >
                 {deletePending && <Loader2 className="h-4 w-4 animate-spin" />}
                 {deletePending ? "Deleting…" : "Delete account"}

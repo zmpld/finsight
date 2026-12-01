@@ -35,38 +35,44 @@ import type { LucideIcon } from "lucide-react";
 /* ------------------------------------------------------------------ */
 const TONES = {
   neutral: {
-    text: "text-slate-100",
-    chip: "bg-slate-800 text-slate-300",
-    bar: "bg-slate-500",
+    text: "text-sage-900",
+    chip: "bg-sage-200 text-sage-700",
+    bar: "bg-sage-500",
   },
   accent: {
-    text: "text-blue-400",
-    chip: "bg-blue-500/10 text-blue-400",
-    bar: "bg-blue-500",
+    text: "text-matcha-700",
+    chip: "bg-matcha-500/10 text-matcha-700",
+    bar: "bg-matcha-500",
   },
   positive: {
-    text: "text-emerald-400",
-    chip: "bg-emerald-500/10 text-emerald-400",
+    text: "text-emerald-700",
+    chip: "bg-emerald-500/10 text-emerald-700",
     bar: "bg-emerald-500",
   },
   warning: {
-    text: "text-amber-400",
-    chip: "bg-amber-500/10 text-amber-400",
+    text: "text-amber-700",
+    chip: "bg-amber-500/10 text-amber-700",
     bar: "bg-amber-500",
   },
   negative: {
-    text: "text-red-400",
-    chip: "bg-red-500/10 text-red-400",
+    text: "text-red-700",
+    chip: "bg-red-500/10 text-red-700",
     bar: "bg-red-500",
   },
 } as const;
 type Tone = keyof typeof TONES;
 
+const CashFlowChart = dynamic(() => import("./CashFlowChart"), {
+  loading: () => (
+    <div className="h-[28rem] rounded-xl border border-sage-200 bg-surface/60 animate-pulse" />
+  ),
+});
+
 const ChartsSection = dynamic(() => import("./ChartsSection"), {
   loading: () => (
     <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
-      <div className="h-80 rounded-xl bg-slate-900/50 border border-slate-800 animate-pulse" />
-      <div className="h-80 rounded-xl bg-slate-900/50 border border-slate-800 animate-pulse" />
+      <div className="h-80 rounded-xl bg-surface/50 border border-sage-200 animate-pulse" />
+      <div className="h-80 rounded-xl bg-surface/50 border border-sage-200 animate-pulse" />
     </div>
   ),
 });
@@ -81,7 +87,7 @@ function Panel({
 }) {
   return (
     <section
-      className={`rounded-xl border border-slate-800 bg-slate-900/60 ${className}`}
+      className={`rounded-xl border border-sage-200 glass bg-surface/60 ${className}`}
     >
       {children}
     </section>
@@ -100,15 +106,15 @@ function PanelHeader({
   right?: ReactNode;
 }) {
   return (
-    <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between px-5 py-4 border-b border-slate-800">
+    <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between px-5 py-4 border-b border-sage-200">
       <div className="flex items-center gap-3 min-w-0">
-        <div className="h-9 w-9 shrink-0 rounded-lg bg-slate-800 text-slate-300 flex items-center justify-center">
+        <div className="h-9 w-9 shrink-0 rounded-lg bg-sage-200 text-sage-700 flex items-center justify-center">
           <Icon className="h-[18px] w-[18px]" />
         </div>
         <div className="min-w-0">
-          <h2 className="text-sm font-semibold text-slate-100">{title}</h2>
+          <h2 className="text-sm font-semibold text-sage-900">{title}</h2>
           {description && (
-            <p className="text-xs text-slate-400 mt-0.5">{description}</p>
+            <p className="text-xs text-sage-600 mt-0.5">{description}</p>
           )}
         </div>
       </div>
@@ -134,7 +140,7 @@ function KpiCard({
     <Panel className="p-5 flex flex-col justify-between gap-4">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-sm text-slate-400">{label}</p>
+          <p className="text-sm text-sage-600">{label}</p>
           <p
             className={`mt-1.5 text-2xl xl:text-[1.75rem] font-semibold tracking-tight tabular-nums truncate ${TONES[tone].text}`}
           >
@@ -147,7 +153,7 @@ function KpiCard({
           <Icon className="h-5 w-5" />
         </div>
       </div>
-      <div className="pt-3 border-t border-slate-800 text-xs text-slate-400 min-h-[1.75rem] flex items-center">
+      <div className="pt-3 border-t border-sage-200 text-xs text-sage-600 min-h-[1.75rem] flex items-center">
         {footer}
       </div>
     </Panel>
@@ -171,13 +177,13 @@ function Meter({
   return (
     <div className="space-y-2">
       <div className="flex items-baseline justify-between gap-3 text-sm">
-        <span className="text-slate-300">{label}</span>
+        <span className="text-sage-700">{label}</span>
         <span className={`font-semibold tabular-nums ${TONES[tone].text}`}>
           {readout}
         </span>
       </div>
       <div
-        className="h-2 w-full rounded-full bg-slate-800 overflow-hidden"
+        className="h-2 w-full rounded-full bg-sage-200 overflow-hidden"
         role="progressbar"
         aria-label={label}
         aria-valuemin={0}
@@ -189,17 +195,17 @@ function Meter({
           style={{ width: `${safe}%` }}
         />
       </div>
-      <p className="text-xs text-slate-500">{caption}</p>
+      <p className="text-xs text-sage-500">{caption}</p>
     </div>
   );
 }
 
 function DashboardFallback() {
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex">
-      <div className="hidden lg:block w-64 shrink-0 bg-slate-900 border-r border-slate-800" />
+    <div className="min-h-screen text-sage-900 flex">
+      <div className="hidden lg:block w-64 shrink-0 bg-surface/80 backdrop-blur-xl border-r border-sage-200" />
       <div className="flex-1 min-w-0 mx-auto w-full max-w-[1440px] p-5 sm:p-8 lg:p-10 space-y-8">
-        <div className="h-14 rounded-xl bg-slate-900/60 border border-slate-800 animate-pulse" />
+        <div className="h-14 rounded-xl glass bg-surface/60 border border-sage-200 animate-pulse" />
         <TabSkeleton tab="overview" />
       </div>
     </div>
@@ -458,14 +464,14 @@ async function DashboardContent({
 
   return (
     <DashboardNavProvider>
-      <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col lg:flex-row antialiased">
+      <div className="min-h-screen text-sage-900 flex flex-col lg:flex-row antialiased">
         <DashboardSidebar />
 
         <main className="flex-1 min-w-0 overflow-y-auto">
           <div className="mx-auto w-full max-w-[1440px] p-5 sm:p-8 lg:p-10 space-y-8">
             {/* Page header: greeting only on Overview, hidden entirely on Settings */}
             {activeTab !== "settings" && (
-              <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between pb-6 border-b border-slate-800">
+              <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between pb-6 border-b border-sage-200">
                 <div>
                   {activeTab === "overview" && (
                     <h1 className="text-2xl font-semibold tracking-tight">
@@ -473,10 +479,10 @@ async function DashboardContent({
                     </h1>
                   )}
                   <p
-                    className={`text-sm text-slate-400 ${activeTab === "overview" ? "mt-1" : ""}`}
+                    className={`text-sm text-sage-600 ${activeTab === "overview" ? "mt-1" : ""}`}
                   >
                     Showing data for{" "}
-                    <span className="text-slate-200 font-medium">
+                    <span className="text-sage-800 font-medium">
                       {displayLabel}
                     </span>
                   </p>
@@ -505,8 +511,8 @@ async function DashboardContent({
                           <span
                             className={`inline-flex items-center gap-1.5 font-medium ${
                               momChange >= 0
-                                ? "text-emerald-400"
-                                : "text-red-400"
+                                ? "text-emerald-700"
+                                : "text-red-700"
                             }`}
                           >
                             {momChange >= 0 ? (
@@ -580,8 +586,8 @@ async function DashboardContent({
                         title="Financial health"
                         description={`Spending efficiency for ${displayLabel}`}
                         right={
-                          <span className="inline-flex items-center gap-1.5 self-start sm:self-auto text-xs font-medium px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">
-                            <Activity className="h-3.5 w-3.5 text-slate-400" />
+                          <span className="inline-flex items-center gap-1.5 self-start sm:self-auto text-xs font-medium px-2.5 py-1 rounded-md bg-sage-200 text-sage-700">
+                            <Activity className="h-3.5 w-3.5 text-sage-600" />
                             {filteredTransactions.length} transactions
                           </span>
                         }
@@ -628,19 +634,19 @@ async function DashboardContent({
                           }`}
                         >
                           {netBalance >= 0 ? (
-                            <CheckCircle2 className="h-5 w-5 mt-0.5 shrink-0 text-emerald-400" />
+                            <CheckCircle2 className="h-5 w-5 mt-0.5 shrink-0 text-emerald-700" />
                           ) : (
-                            <AlertTriangle className="h-5 w-5 mt-0.5 shrink-0 text-red-400" />
+                            <AlertTriangle className="h-5 w-5 mt-0.5 shrink-0 text-red-700" />
                           )}
                           <div className="min-w-0">
                             <p
-                              className={`text-sm font-semibold ${netBalance >= 0 ? "text-emerald-400" : "text-red-400"}`}
+                              className={`text-sm font-semibold ${netBalance >= 0 ? "text-emerald-700" : "text-red-700"}`}
                             >
                               {netBalance >= 0
                                 ? `Net surplus of ${formatPeso(netBalance)}`
                                 : `Deficit of ${formatPeso(Math.abs(netBalance))}`}
                             </p>
-                            <p className="text-xs text-slate-400 mt-1">
+                            <p className="text-xs text-sage-600 mt-1">
                               {savingsRate !== null && savingsRate >= 20
                                 ? "You are saving more than the recommended 20%."
                                 : "Aim to save at least 20% of income each month."}
@@ -658,7 +664,7 @@ async function DashboardContent({
                       />
                       <div className="p-5">
                         {topFive.length === 0 ? (
-                          <p className="text-sm text-slate-400">
+                          <p className="text-sm text-sage-600">
                             No expenses in this period. Add a transaction to see
                             where your money goes.
                           </p>
@@ -672,19 +678,19 @@ async function DashboardContent({
                               return (
                                 <li key={name} className="space-y-1.5">
                                   <div className="flex items-baseline justify-between gap-3 text-sm">
-                                    <span className="text-slate-200 truncate">
+                                    <span className="text-sage-800 truncate">
                                       {name}
                                     </span>
-                                    <span className="text-slate-300 tabular-nums shrink-0">
+                                    <span className="text-sage-700 tabular-nums shrink-0">
                                       {formatPeso(amount)}
-                                      <span className="text-slate-500 ml-2">
+                                      <span className="text-sage-500 ml-2">
                                         {share}%
                                       </span>
                                     </span>
                                   </div>
-                                  <div className="h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                                  <div className="h-1.5 rounded-full bg-sage-200 overflow-hidden">
                                     <div
-                                      className="h-full rounded-full bg-blue-500 transition-[width] duration-700 ease-out"
+                                      className="h-full rounded-full bg-matcha-500 transition-[width] duration-700 ease-out"
                                       style={{ width: `${share}%` }}
                                     />
                                   </div>
@@ -696,6 +702,9 @@ async function DashboardContent({
                       </div>
                     </Panel>
                   </div>
+
+                  {/* Cash flow trend (line chart with its own filters) */}
+                  <CashFlowChart transactions={ledger} today={today} />
 
                   {/* Charts */}
                   <Panel>
@@ -723,11 +732,12 @@ async function DashboardContent({
                     <h2 className="text-xl font-semibold tracking-tight">
                       Financial analytics
                     </h2>
-                    <p className="text-sm text-slate-400 mt-1">
+                    <p className="text-sm text-sage-600 mt-1">
                       Detailed charts and spending breakdowns for {displayLabel}
                       .
                     </p>
                   </div>
+                  <CashFlowChart transactions={ledger} today={today} />
                   <ChartsSection
                     transactions={filteredTransactions}
                     enableDrillThrough={true}

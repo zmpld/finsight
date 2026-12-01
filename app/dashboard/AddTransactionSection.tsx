@@ -72,10 +72,10 @@ function getCategoryIcon(name: string) {
 }
 
 const inputClass =
-  "w-full rounded-lg bg-slate-950 border border-slate-700/80 px-3 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors";
-const labelClass = "block text-sm font-medium text-slate-300 mb-1.5";
+  "w-full rounded-lg bg-sage-50 border border-sage-300/80 px-3 py-2.5 text-sm text-sage-900 placeholder:text-sage-500 focus:outline-none focus:border-matcha-500 focus:ring-1 focus:ring-matcha-500 transition-colors";
+const labelClass = "block text-sm font-medium text-sage-700 mb-1.5";
 const focusRing =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-400";
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-matcha-400";
 
 export default function AddTransactionSection({
   categories,
@@ -148,16 +148,16 @@ export default function AddTransactionSection({
 
   return (
     <>
-      <section className="rounded-xl border border-slate-800 bg-slate-900/60">
-        <header className="flex items-center gap-3 px-5 py-4 border-b border-slate-800">
-          <div className="h-9 w-9 shrink-0 rounded-lg bg-slate-800 text-slate-300 flex items-center justify-center">
+      <section className="rounded-xl border border-sage-200 glass bg-surface/60">
+        <header className="flex items-center gap-3 px-5 py-4 border-b border-sage-200">
+          <div className="h-9 w-9 shrink-0 rounded-lg bg-sage-200 text-sage-700 flex items-center justify-center">
             <Plus className="h-[18px] w-[18px]" />
           </div>
           <div>
-            <h2 className="text-sm font-semibold text-slate-100">
+            <h2 className="text-sm font-semibold text-sage-900">
               Add transaction
             </h2>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-sage-600 mt-0.5">
               Record income or an expense.
             </p>
           </div>
@@ -180,7 +180,7 @@ export default function AddTransactionSection({
             <div
               role="radiogroup"
               aria-labelledby="tx-type-label"
-              className="grid grid-cols-2 p-1 rounded-lg bg-slate-950 border border-slate-800"
+              className="grid grid-cols-2 p-1 rounded-lg bg-sage-50 border border-sage-200"
             >
               {(["expense", "income"] as const).map((type) => {
                 const active = txType === type;
@@ -194,9 +194,9 @@ export default function AddTransactionSection({
                     className={`py-2 text-sm font-medium rounded-md transition-colors ${focusRing} ${
                       active
                         ? type === "expense"
-                          ? "bg-red-500/15 text-red-400"
-                          : "bg-emerald-500/15 text-emerald-400"
-                        : "text-slate-400 hover:text-slate-200"
+                          ? "bg-red-500/15 text-red-700"
+                          : "bg-emerald-500/15 text-emerald-700"
+                        : "text-sage-600 hover:text-sage-800"
                     }`}
                   >
                     {type === "expense" ? "Expense" : "Income"}
@@ -212,7 +212,7 @@ export default function AddTransactionSection({
               Amount
             </label>
             <div className="relative">
-              <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-slate-500">
+              <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-sage-500">
                 ₱
               </span>
               <input
@@ -251,10 +251,10 @@ export default function AddTransactionSection({
               type="button"
               onClick={() => setIsModalOpen(true)}
               aria-haspopup="dialog"
-              className={`w-full rounded-lg bg-slate-950 border border-slate-700/80 hover:border-slate-600 px-3 py-2 text-sm text-left flex items-center justify-between transition-colors ${focusRing}`}
+              className={`w-full rounded-lg bg-sage-50 border border-sage-300/80 hover:border-sage-400 px-3 py-2 text-sm text-left flex items-center justify-between transition-colors ${focusRing}`}
             >
               {selectedCategory && SelectedIcon ? (
-                <span className="flex items-center gap-2.5 text-slate-100">
+                <span className="flex items-center gap-2.5 text-sage-900">
                   <span
                     className="h-6 w-6 rounded-md flex items-center justify-center text-white"
                     style={{
@@ -266,9 +266,9 @@ export default function AddTransactionSection({
                   {selectedCategory.name}
                 </span>
               ) : (
-                <span className="text-slate-500 py-0.5">Choose a category</span>
+                <span className="text-sage-500 py-0.5">Choose a category</span>
               )}
-              <ChevronRight className="h-4 w-4 text-slate-500" />
+              <ChevronRight className="h-4 w-4 text-sage-500" />
             </button>
           </div>
 
@@ -290,7 +290,7 @@ export default function AddTransactionSection({
           <button
             type="submit"
             disabled={isPending}
-            className={`w-full bg-blue-600 hover:bg-blue-500 py-2.5 rounded-lg text-sm font-semibold text-white transition-colors disabled:opacity-50 ${focusRing}`}
+            className={`w-full bg-matcha-600 hover:bg-matcha-700 py-2.5 rounded-lg text-sm font-semibold text-white transition-colors disabled:opacity-50 ${focusRing}`}
           >
             {isPending ? "Saving…" : "Save transaction"}
           </button>
@@ -301,25 +301,25 @@ export default function AddTransactionSection({
       {isModalOpen &&
         createPortal(
           <div
-            className="fixed -inset-16 z-[100] flex items-center justify-center bg-black/70 p-20 backdrop-blur-sm"
+            className="fixed -inset-16 z-[100] flex items-center justify-center bg-sage-900/35 p-20 backdrop-blur-sm"
             onClick={() => setIsModalOpen(false)}
           >
             <div
               role="dialog"
               aria-modal="true"
               aria-labelledby="category-dialog-title"
-              className="w-full max-w-xl max-h-[85vh] flex flex-col rounded-xl border border-slate-700 bg-slate-900 shadow-2xl"
+              className="w-full max-w-xl max-h-[85vh] flex flex-col rounded-xl border border-sage-300 bg-surface/80 backdrop-blur-xl shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800">
+              <div className="flex items-center justify-between px-5 py-4 border-b border-sage-200">
                 <div>
                   <h3
                     id="category-dialog-title"
-                    className="text-sm font-semibold text-slate-100"
+                    className="text-sm font-semibold text-sage-900"
                   >
                     Choose a category
                   </h3>
-                  <p className="text-xs text-slate-400 mt-0.5">
+                  <p className="text-xs text-sage-600 mt-0.5">
                     Showing {txType === "expense" ? "expense" : "income"}{" "}
                     categories
                   </p>
@@ -329,7 +329,7 @@ export default function AddTransactionSection({
                   onClick={() => setIsModalOpen(false)}
                   aria-label="Close"
                   autoFocus
-                  className={`p-1.5 rounded-md text-slate-400 hover:text-white hover:bg-slate-800 transition-colors ${focusRing}`}
+                  className={`p-1.5 rounded-md text-sage-600 hover:text-sage-900 hover:bg-sage-200 transition-colors ${focusRing}`}
                 >
                   <X className="h-5 w-5" />
                 </button>
@@ -346,11 +346,11 @@ export default function AddTransactionSection({
                   aria-pressed={selectedCategory === null}
                   className={`flex flex-col items-center p-3 rounded-lg border text-center transition-colors ${focusRing} ${
                     selectedCategory === null
-                      ? "bg-blue-500/10 border-blue-500 text-white"
-                      : "bg-slate-950 border-slate-800 hover:border-slate-600 text-slate-300"
+                      ? "bg-matcha-500/10 border-matcha-500 text-sage-900"
+                      : "bg-sage-50 border-sage-200 hover:border-sage-400 text-sage-700"
                   }`}
                 >
-                  <span className="h-10 w-10 rounded-lg bg-slate-800 text-slate-400 flex items-center justify-center mb-2">
+                  <span className="h-10 w-10 rounded-lg bg-sage-200 text-sage-600 flex items-center justify-center mb-2">
                     <Ban className="h-5 w-5" />
                   </span>
                   <span className="text-xs font-medium leading-tight">
@@ -372,8 +372,8 @@ export default function AddTransactionSection({
                       aria-pressed={isSelected}
                       className={`flex flex-col items-center p-3 rounded-lg border text-center transition-colors ${focusRing} ${
                         isSelected
-                          ? "bg-blue-500/10 border-blue-500 text-white"
-                          : "bg-slate-950 border-slate-800 hover:border-slate-600 text-slate-200"
+                          ? "bg-matcha-500/10 border-matcha-500 text-sage-900"
+                          : "bg-sage-50 border-sage-200 hover:border-sage-400 text-sage-800"
                       }`}
                     >
                       <span
@@ -391,7 +391,7 @@ export default function AddTransactionSection({
               </div>
 
               {filteredCategories.length === 0 && (
-                <p className="px-5 pb-5 text-sm text-slate-500 text-center">
+                <p className="px-5 pb-5 text-sm text-sage-500 text-center">
                   No {txType} categories yet.
                 </p>
               )}

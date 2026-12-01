@@ -4,6 +4,7 @@
 import { useState, useEffect } from "react";
 import { signUpAccount } from "../auth/actions";
 import Link from "next/link";
+import { createPortal } from "react-dom";
 import { ShieldCheck, FileText, X } from "lucide-react";
 import {
   AuthShell,
@@ -146,7 +147,7 @@ export default function SignupPage() {
           Already have an account?{" "}
           <Link
             href="/login"
-            className={`text-blue-400 hover:text-blue-300 font-medium rounded ${authFocusRing}`}
+            className={`text-matcha-700 hover:text-matcha-800 font-medium rounded ${authFocusRing}`}
           >
             Sign in
           </Link>
@@ -173,7 +174,7 @@ export default function SignupPage() {
               placeholder="Clark Kent"
               className={authInputClass}
             />
-            <p className="mt-1.5 text-xs text-slate-500">
+            <p className="mt-1.5 text-xs text-sage-500">
               You can open more than one account with the same email, as long as
               each has its own display name.
             </p>
@@ -212,14 +213,14 @@ export default function SignupPage() {
               checked={agreedToPolicies}
               onChange={(e) => setAgreedToPolicies(e.target.checked)}
               required
-              className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-600 bg-slate-950 accent-blue-600"
+              className="mt-0.5 h-4 w-4 shrink-0 rounded border-sage-400 bg-sage-50 accent-matcha-600"
             />
-            <span className="text-sm leading-relaxed text-slate-400">
+            <span className="text-sm leading-relaxed text-sage-600">
               I agree to the{" "}
               <button
                 type="button"
                 onClick={() => setActiveLegal("terms")}
-                className={`text-blue-400 hover:text-blue-300 underline underline-offset-2 rounded ${authFocusRing}`}
+                className={`text-matcha-700 hover:text-matcha-800 underline underline-offset-2 rounded ${authFocusRing}`}
               >
                 Terms of Use
               </button>{" "}
@@ -227,7 +228,7 @@ export default function SignupPage() {
               <button
                 type="button"
                 onClick={() => setActiveLegal("privacy")}
-                className={`text-blue-400 hover:text-blue-300 underline underline-offset-2 rounded ${authFocusRing}`}
+                className={`text-matcha-700 hover:text-matcha-800 underline underline-offset-2 rounded ${authFocusRing}`}
               >
                 Privacy Policy
               </button>
@@ -239,7 +240,7 @@ export default function SignupPage() {
           <button
             type="submit"
             disabled={loading || !agreedToPolicies}
-            className={`w-full rounded-lg bg-blue-600 py-2.5 text-sm font-semibold text-white hover:bg-blue-500 transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${authFocusRing}`}
+            className={`w-full rounded-lg bg-matcha-600 py-2.5 text-sm font-semibold text-white hover:bg-matcha-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${authFocusRing}`}
           >
             {loading ? "Creating account…" : "Create account"}
           </button>
@@ -247,93 +248,98 @@ export default function SignupPage() {
       ) : (
         <Link
           href="/login"
-          className={`inline-flex w-full items-center justify-center rounded-lg bg-blue-600 py-2.5 text-sm font-semibold text-white hover:bg-blue-500 transition-colors ${authFocusRing}`}
+          className={`inline-flex w-full items-center justify-center rounded-lg bg-matcha-600 py-2.5 text-sm font-semibold text-white hover:bg-matcha-700 transition-colors ${authFocusRing}`}
         >
           Go to sign in
         </Link>
       )}
 
       {/* Legal dialog */}
-      {legal && activeLegal && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4"
-          onClick={() => setActiveLegal(null)}
-        >
+      {legal &&
+        activeLegal &&
+        createPortal(
           <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="legal-title"
-            className="flex max-h-[85vh] w-full max-w-lg flex-col overflow-hidden rounded-xl border border-slate-700 bg-slate-900 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-sage-900/35 backdrop-blur-sm p-4"
+            onClick={() => setActiveLegal(null)}
           >
-            <div className="flex items-center justify-between gap-3 border-b border-slate-800 px-5 py-4">
-              <div className="flex items-center gap-3">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-800 text-slate-300">
-                  <legal.icon className="h-[18px] w-[18px]" />
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="legal-title"
+              className="flex max-h-[85vh] w-full max-w-lg flex-col overflow-hidden rounded-xl border border-sage-300 bg-surface/80 backdrop-blur-xl shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between gap-3 border-b border-sage-200 px-5 py-4">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-sage-200 text-sage-700">
+                    <legal.icon className="h-[18px] w-[18px]" />
+                  </div>
+                  <div>
+                    <h2
+                      id="legal-title"
+                      className="text-sm font-semibold text-sage-900"
+                    >
+                      {legal.title}
+                    </h2>
+                    <p className="text-xs text-sage-600">
+                      Effective November 2026 · Version 1.0
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <h2
-                    id="legal-title"
-                    className="text-sm font-semibold text-white"
-                  >
-                    {legal.title}
-                  </h2>
-                  <p className="text-xs text-slate-400">
-                    Effective November 2026 · Version 1.0
-                  </p>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveLegal(null)}
+                  aria-label="Close"
+                  autoFocus
+                  className={`rounded-md p-1.5 text-sage-600 hover:bg-sage-200 hover:text-sage-900 transition-colors ${authFocusRing}`}
+                >
+                  <X className="h-5 w-5" />
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={() => setActiveLegal(null)}
-                aria-label="Close"
-                autoFocus
-                className={`rounded-md p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white transition-colors ${authFocusRing}`}
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
 
-            <div className="space-y-5 overflow-y-auto px-5 py-5">
-              {legal.sections.map((s) => (
-                <section key={s.heading}>
-                  <h3 className="mb-1 text-sm font-semibold text-slate-100">
-                    {s.heading}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-slate-400">
-                    {s.body}
-                  </p>
-                </section>
-              ))}
-            </div>
+              <div className="space-y-5 overflow-y-auto px-5 py-5">
+                {legal.sections.map((s) => (
+                  <section key={s.heading}>
+                    <h3 className="mb-1 text-sm font-semibold text-sage-900">
+                      {s.heading}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-sage-600">
+                      {s.body}
+                    </p>
+                  </section>
+                ))}
+              </div>
 
-            <div className="flex items-center justify-between gap-3 border-t border-slate-800 px-5 py-4">
-              <button
-                type="button"
-                onClick={() =>
-                  setActiveLegal(
-                    activeLegal === "privacy" ? "terms" : "privacy",
-                  )
-                }
-                className={`rounded text-sm text-slate-400 hover:text-white transition-colors ${authFocusRing}`}
-              >
-                View{" "}
-                {activeLegal === "privacy" ? "Terms of Use" : "Privacy Policy"}
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setAgreedToPolicies(true);
-                  setActiveLegal(null);
-                }}
-                className={`rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-500 transition-colors ${authFocusRing}`}
-              >
-                I understand and agree
-              </button>
+              <div className="flex items-center justify-between gap-3 border-t border-sage-200 px-5 py-4">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActiveLegal(
+                      activeLegal === "privacy" ? "terms" : "privacy",
+                    )
+                  }
+                  className={`rounded text-sm text-sage-600 hover:text-sage-900 transition-colors ${authFocusRing}`}
+                >
+                  View{" "}
+                  {activeLegal === "privacy"
+                    ? "Terms of Use"
+                    : "Privacy Policy"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAgreedToPolicies(true);
+                    setActiveLegal(null);
+                  }}
+                  className={`rounded-lg bg-matcha-600 px-4 py-2 text-sm font-semibold text-white hover:bg-matcha-700 transition-colors ${authFocusRing}`}
+                >
+                  I understand and agree
+                </button>
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body,
+        )}
     </AuthShell>
   );
 }

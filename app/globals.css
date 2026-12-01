@@ -1,11 +1,44 @@
 @import "tailwindcss";
 
-/* Finsight is a dark-first interface, so the base palette is fixed
-   instead of switching with the visitor's OS theme. */
-:root {
-  --background: #020617; /* slate-950 */
-  --foreground: #f1f5f9; /* slate-100 */
-  color-scheme: dark;
+/* Dark mode is a class on <html>. It is switched by the toggle in the landing navbar and in
+   Settings, and applied before first paint by a tiny script in layout.tsx. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------
+   Design tokens
+   LIGHT (default): matcha glassmorphism
+   DARK: the original dark blue theme
+   Components only use these tokens, so a theme is just a set of values:
+     sage    neutral ramp, 50 = page background ... 900 = main text
+     matcha  brand accent (600 = buttons, 700 = accent text, 500 = fills)
+     surface the colour of glass panels
+   ------------------------------------------------------------------ */
+@theme {
+  --color-sage-50: #f5f8ef;
+  --color-sage-100: #eaf0df;
+  --color-sage-200: #dbe5cd;
+  --color-sage-300: #c6d4b4;
+  --color-sage-400: #a3b58c;
+  --color-sage-500: #6a7a5c;
+  --color-sage-600: #556448;
+  --color-sage-700: #424f39;
+  --color-sage-800: #303a2a;
+  --color-sage-900: #202820;
+  --color-sage-950: #151b13;
+
+  --color-matcha-50: #f3f8ec;
+  --color-matcha-100: #e5f0d6;
+  --color-matcha-200: #cfe3b3;
+  --color-matcha-300: #b3d08a;
+  --color-matcha-400: #93b966;
+  --color-matcha-500: #78a24d;
+  --color-matcha-600: #55803a;
+  --color-matcha-700: #446830;
+  --color-matcha-800: #365226;
+  --color-matcha-900: #283d1c;
+  --color-matcha-950: #17240f;
+
+  --color-surface: #ffffff;
 }
 
 @theme inline {
@@ -15,6 +48,151 @@
   --font-mono: var(--font-geist-mono);
 }
 
+:root {
+  --background: #eef4e4;
+  --foreground: #202820;
+  color-scheme: light;
+
+  --body-glow:
+    radial-gradient(
+      60rem 40rem at 8% -8%,
+      rgb(143 176 106 / 0.38),
+      transparent 60%
+    ),
+    radial-gradient(
+      52rem 38rem at 100% 2%,
+      rgb(196 214 160 / 0.5),
+      transparent 58%
+    ),
+    radial-gradient(
+      56rem 42rem at 48% 112%,
+      rgb(120 162 90 / 0.28),
+      transparent 62%
+    );
+  --glass-shadow:
+    0 8px 32px rgb(70 95 45 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.75);
+  --scroll-thumb: #b9c9a3;
+  --scroll-thumb-hover: #93b966;
+  --selection-bg: rgb(120 162 77 / 0.35);
+  --selection-fg: #17240f;
+  --autofill-bg: #f5f8ef;
+  --autofill-fg: #202820;
+  --logo-filter: hue-rotate(-125deg) saturate(0.85);
+
+  /* Toasts */
+  --toast-bg: rgb(255 255 255 / 0.88);
+  --toast-border: #dbe5cd;
+  --toast-text: #202820;
+  --toast-success-bg: #eef7e3;
+  --toast-success-border: #b3d08a;
+  --toast-success-text: #365226;
+  --toast-error-bg: #fdeeee;
+  --toast-error-border: #f3b8b8;
+  --toast-error-text: #9b1c1c;
+
+  /* Charts */
+  --chart-1: #6a9a45;
+  --chart-2: #2f9e8f;
+  --chart-3: #e0a030;
+  --chart-4: #8f7bd1;
+  --chart-5: #d9779a;
+  --chart-6: #4aa3c7;
+  --chart-7: #9aa38c;
+  --chart-8: #e07b4a;
+  --chart-income: #2f9e6a;
+  --chart-expense: #e0524d;
+  --chart-net: #3a4f2a;
+  --chart-axis: #556448;
+  --chart-grid: rgb(85 100 72 / 0.18);
+  --chart-legend: #424f39;
+  --chart-cursor: rgb(106 122 92 / 0.1);
+  --chart-selected-stroke: #202820;
+}
+
+.dark {
+  --background: #020617;
+  --foreground: #f1f5f9;
+  color-scheme: dark;
+
+  /* Neutral ramp: the original slate palette */
+  --color-sage-50: #020617;
+  --color-sage-100: #0b1220;
+  --color-sage-200: #1e293b;
+  --color-sage-300: #334155;
+  --color-sage-400: #475569;
+  --color-sage-500: #64748b;
+  --color-sage-600: #94a3b8;
+  --color-sage-700: #cbd5e1;
+  --color-sage-800: #e2e8f0;
+  --color-sage-900: #f1f5f9;
+  --color-sage-950: #f8fafc;
+
+  /* Accent ramp: the original blue */
+  --color-matcha-50: #eff6ff;
+  --color-matcha-100: #dbeafe;
+  --color-matcha-200: #bfdbfe;
+  --color-matcha-300: #93c5fd;
+  --color-matcha-400: #60a5fa;
+  --color-matcha-500: #3b82f6;
+  --color-matcha-600: #2563eb;
+  --color-matcha-700: #5b9cf9;
+  --color-matcha-800: #93c5fd;
+  --color-matcha-900: #1e3a8a;
+  --color-matcha-950: #172554;
+
+  --color-surface: #0f172a;
+
+  /* Status text: lighter shades read better on dark surfaces */
+  --color-emerald-700: #34d399;
+  --color-emerald-800: #6ee7b7;
+  --color-green-700: #4ade80;
+  --color-green-800: #86efac;
+  --color-red-700: #f56565;
+  --color-red-800: #fca5a5;
+  --color-rose-700: #fb7185;
+  --color-rose-800: #fda4af;
+  --color-amber-700: #fbbf24;
+  --color-amber-800: #fcd34d;
+
+  --body-glow: none;
+  --glass-shadow:
+    0 8px 32px rgb(0 0 0 / 0.35), inset 0 1px 0 rgb(255 255 255 / 0.04);
+  --scroll-thumb: #334155;
+  --scroll-thumb-hover: #475569;
+  --selection-bg: rgb(59 130 246 / 0.35);
+  --selection-fg: #ffffff;
+  --autofill-bg: #020617;
+  --autofill-fg: #f1f5f9;
+  --logo-filter: none;
+
+  --toast-bg: #0f172a;
+  --toast-border: #334155;
+  --toast-text: #f1f5f9;
+  --toast-success-bg: #052e24;
+  --toast-success-border: #065f46;
+  --toast-success-text: #6ee7b7;
+  --toast-error-bg: #2a0f14;
+  --toast-error-border: #7f1d1d;
+  --toast-error-text: #fca5a5;
+
+  --chart-1: #3b82f6;
+  --chart-2: #14b8a6;
+  --chart-3: #f59e0b;
+  --chart-4: #a78bfa;
+  --chart-5: #f472b6;
+  --chart-6: #22d3ee;
+  --chart-7: #94a3b8;
+  --chart-8: #fb923c;
+  --chart-income: #10b981;
+  --chart-expense: #ef4444;
+  --chart-net: #60a5fa;
+  --chart-axis: #94a3b8;
+  --chart-grid: #1e293b;
+  --chart-legend: #cbd5e1;
+  --chart-cursor: rgb(148 163 184 / 0.08);
+  --chart-selected-stroke: #f8fafc;
+}
+
 html {
   background: var(--background);
   -webkit-text-size-adjust: 100%;
@@ -22,9 +200,7 @@ html {
 }
 
 body {
-  background: var(--background);
   color: var(--foreground);
-  /* The previous Arial rule overrode the Geist font loaded in layout.tsx */
   font-family:
     var(--font-sans),
     system-ui,
@@ -32,34 +208,46 @@ body {
     "Segoe UI",
     sans-serif;
   font-feature-settings: "cv11", "ss01";
+  background-color: var(--background);
+  /* Soft colour fields behind the glass (light mode only). Fixed while content scrolls. */
+  background-image: var(--body-glow);
+  background-attachment: fixed;
 }
 
-/* Thin, low-contrast scrollbars that suit a dark UI */
+/* Frosted-glass surface: the translucent fill comes from bg-surface/NN,
+   this adds the blur, edge highlight and shadow */
+@utility glass {
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
+  box-shadow: var(--glass-shadow);
+}
+
+/* Thin, low-contrast scrollbars */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #334155 transparent;
+  scrollbar-color: var(--scroll-thumb) transparent;
 }
 *::-webkit-scrollbar {
   width: 10px;
   height: 10px;
 }
 *::-webkit-scrollbar-thumb {
-  background: #334155;
+  background: var(--scroll-thumb);
   border-radius: 9999px;
   border: 2px solid transparent;
   background-clip: content-box;
 }
 *::-webkit-scrollbar-thumb:hover {
-  background: #475569;
+  background: var(--scroll-thumb-hover);
   background-clip: content-box;
 }
 
 ::selection {
-  background: rgb(59 130 246 / 0.35);
-  color: #ffffff;
+  background: var(--selection-bg);
+  color: var(--selection-fg);
 }
 
-/* Keep number inputs free of spinner arrows (amounts are typed, not nudged) */
+/* Amounts are typed, not nudged */
 input[type="number"] {
   -moz-appearance: textfield;
   appearance: textfield;
@@ -70,12 +258,17 @@ input[type="number"]::-webkit-inner-spin-button {
   margin: 0;
 }
 
-/* Browser autofill should not flash a white field on dark inputs */
+/* Browser autofill should match the inputs */
 input:-webkit-autofill,
 input:-webkit-autofill:focus {
-  -webkit-text-fill-color: #f1f5f9;
-  box-shadow: 0 0 0 1000px #020617 inset;
-  caret-color: #f1f5f9;
+  -webkit-text-fill-color: var(--autofill-fg);
+  box-shadow: 0 0 0 1000px var(--autofill-bg) inset;
+  caret-color: var(--autofill-fg);
+}
+
+/* The blue logo file is shifted to matcha in light mode and shown as-is in dark mode */
+.logo-matcha {
+  filter: var(--logo-filter);
 }
 
 /* Respect users who ask for less motion */
@@ -108,7 +301,7 @@ input:-webkit-autofill:focus {
   bottom: 0;
   left: 0;
   width: 40%;
-  background: #3b82f6;
+  background: var(--color-matcha-500);
   animation: nav-progress 1.1s ease-in-out infinite;
 }
 @keyframes nav-progress {

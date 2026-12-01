@@ -8,9 +8,9 @@ import { Calendar, ChevronDown, ArrowRight } from "lucide-react";
 import { formatMonthLabel } from "@/utils/date-format";
 
 const controlClass =
-  "rounded-lg bg-slate-900 border border-slate-700/80 px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors [color-scheme:dark]";
+  "rounded-lg bg-surface/80 backdrop-blur-xl border border-sage-300/80 px-3 py-2 text-sm text-sage-900 focus:outline-none focus:border-matcha-500 focus:ring-1 focus:ring-matcha-500 transition-colors ";
 const focusRing =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400";
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-matcha-400";
 
 export default function TimeframeFilter({
   currentMonth,
@@ -94,7 +94,7 @@ export default function TimeframeFilter({
     >
       {mode === "preset" ? (
         <div className="relative">
-          <Calendar className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" />
+          <Calendar className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-sage-500" />
           <select
             aria-label="Reporting period"
             value={currentPeriod}
@@ -115,7 +115,7 @@ export default function TimeframeFilter({
             <option value="all">All-time history</option>
             <option value="custom">Custom range…</option>
           </select>
-          <ChevronDown className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" />
+          <ChevronDown className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-sage-500" />
         </div>
       ) : (
         <form
@@ -125,7 +125,7 @@ export default function TimeframeFilter({
           <div>
             <label
               htmlFor="tf-start"
-              className="block text-xs text-slate-400 mb-1"
+              className="block text-xs text-sage-600 mb-1"
             >
               From
             </label>
@@ -138,11 +138,11 @@ export default function TimeframeFilter({
               className={controlClass}
             />
           </div>
-          <ArrowRight className="h-4 w-4 text-slate-600 mb-2.5 hidden sm:block" />
+          <ArrowRight className="h-4 w-4 text-sage-400 mb-2.5 hidden sm:block" />
           <div>
             <label
               htmlFor="tf-end"
-              className="block text-xs text-slate-400 mb-1"
+              className="block text-xs text-sage-600 mb-1"
             >
               To
             </label>
@@ -159,20 +159,20 @@ export default function TimeframeFilter({
             <button
               type="submit"
               disabled={rangeInvalid || isPending}
-              className={`px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-sm font-semibold text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${focusRing}`}
+              className={`px-4 py-2 rounded-lg bg-matcha-600 hover:bg-matcha-700 text-sm font-semibold text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${focusRing}`}
             >
               Apply
             </button>
             <button
               type="button"
               onClick={handleCancel}
-              className={`px-3 py-2 rounded-lg text-sm text-slate-300 hover:text-white hover:bg-slate-800 transition-colors ${focusRing}`}
+              className={`px-3 py-2 rounded-lg text-sm text-sage-700 hover:text-sage-900 hover:bg-sage-200 transition-colors ${focusRing}`}
             >
               Cancel
             </button>
           </div>
           {rangeInvalid && (
-            <p role="alert" className="basis-full text-xs text-red-400">
+            <p role="alert" className="basis-full text-xs text-red-700">
               The start month must be on or before the end month.
             </p>
           )}

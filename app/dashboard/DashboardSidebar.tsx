@@ -28,9 +28,9 @@ function Brand() {
       <img
         src="/finsight-logo.png"
         alt=""
-        className="h-8 w-8 object-contain shrink-0 rounded-lg"
+        className="logo-matcha h-8 w-8 object-contain shrink-0 rounded-lg"
       />
-      <span className="font-semibold text-base tracking-tight text-white">
+      <span className="font-semibold text-base tracking-tight text-sage-900">
         Finsight
       </span>
     </div>
@@ -63,9 +63,9 @@ export default function DashboardSidebar() {
   return (
     <>
       {/* Desktop sidebar */}
-      <aside className="hidden lg:flex w-64 shrink-0 sticky top-0 h-screen flex-col justify-between bg-slate-900 border-r border-slate-800">
+      <aside className="hidden lg:flex w-64 shrink-0 sticky top-0 h-screen flex-col justify-between bg-surface/80 backdrop-blur-xl border-r border-sage-200">
         <div>
-          <div className="h-16 px-6 flex items-center border-b border-slate-800">
+          <div className="h-16 px-6 flex items-center border-b border-sage-200">
             <Brand />
           </div>
 
@@ -79,20 +79,20 @@ export default function DashboardSidebar() {
                   scroll={false}
                   onClick={(e) => handleNav(e, id)}
                   aria-current={isActive ? "page" : undefined}
-                  className={`group relative flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-400 ${
+                  className={`group relative flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-matcha-400 ${
                     isActive
-                      ? "bg-slate-800 text-white"
-                      : "text-slate-400 hover:text-slate-100 hover:bg-slate-800/60"
+                      ? "bg-sage-200 text-sage-900"
+                      : "text-sage-600 hover:text-sage-900 hover:bg-sage-200/60"
                   }`}
                 >
                   {isActive && (
-                    <span className="absolute left-0 top-2 bottom-2 w-0.5 rounded-full bg-blue-500" />
+                    <span className="absolute left-0 top-2 bottom-2 w-0.5 rounded-full bg-matcha-500" />
                   )}
                   <Icon
                     className={`h-4 w-4 ${
                       isActive
-                        ? "text-blue-400"
-                        : "text-slate-500 group-hover:text-slate-300"
+                        ? "text-matcha-700"
+                        : "text-sage-500 group-hover:text-sage-700"
                     }`}
                   />
                   {label}
@@ -102,11 +102,11 @@ export default function DashboardSidebar() {
           </nav>
         </div>
 
-        <div className="p-3 border-t border-slate-800">
+        <div className="p-3 border-t border-sage-200">
           <form action={logout}>
             <button
               type="submit"
-              className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-400 hover:text-red-400 hover:bg-red-500/10 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-red-400"
+              className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-sage-600 hover:text-red-700 hover:bg-red-700/10 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-red-400"
             >
               <LogOut className="h-4 w-4" />
               Log out
@@ -116,14 +116,14 @@ export default function DashboardSidebar() {
       </aside>
 
       {/* Mobile / tablet top bar */}
-      <header className="lg:hidden sticky top-0 z-30 bg-slate-950/95 backdrop-blur border-b border-slate-800">
+      <header className="lg:hidden sticky top-0 z-30 bg-sage-50/95 backdrop-blur border-b border-sage-200">
         <div className="h-14 px-4 sm:px-6 flex items-center justify-between">
           <Brand />
           <form action={logout}>
             <button
               type="submit"
               aria-label="Log out"
-              className="p-2 rounded-lg text-slate-400 hover:text-red-400 hover:bg-red-500/10 transition-colors"
+              className="p-2 rounded-lg text-sage-600 hover:text-red-700 hover:bg-red-700/10 transition-colors"
             >
               <LogOut className="h-4 w-4" />
             </button>
@@ -144,12 +144,12 @@ export default function DashboardSidebar() {
                 aria-current={isActive ? "page" : undefined}
                 className={`flex items-center gap-2 whitespace-nowrap px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                   isActive
-                    ? "bg-slate-800 text-white"
-                    : "text-slate-400 hover:text-slate-100"
+                    ? "bg-sage-200 text-sage-900"
+                    : "text-sage-600 hover:text-sage-900"
                 }`}
               >
                 <Icon
-                  className={`h-4 w-4 ${isActive ? "text-blue-400" : "text-slate-500"}`}
+                  className={`h-4 w-4 ${isActive ? "text-matcha-700" : "text-sage-500"}`}
                 />
                 {label}
               </Link>

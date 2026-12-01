@@ -39,16 +39,16 @@ export default function ImportCsvForm() {
   };
 
   return (
-    <section className="rounded-xl border border-slate-800 bg-slate-900/60">
-      <header className="flex items-center gap-3 px-5 py-4 border-b border-slate-800">
-        <div className="h-9 w-9 shrink-0 rounded-lg bg-slate-800 text-slate-300 flex items-center justify-center">
+    <section className="rounded-xl border border-sage-200 glass bg-surface/60">
+      <header className="flex items-center gap-3 px-5 py-4 border-b border-sage-200">
+        <div className="h-9 w-9 shrink-0 rounded-lg bg-sage-200 text-sage-700 flex items-center justify-center">
           <Upload className="h-[18px] w-[18px]" />
         </div>
         <div>
-          <h2 className="text-sm font-semibold text-slate-100">
+          <h2 className="text-sm font-semibold text-sage-900">
             Import CSV statement
           </h2>
-          <p className="text-xs text-slate-400 mt-0.5">
+          <p className="text-xs text-sage-600 mt-0.5">
             Columns: Date, Description, Amount, Type, Category (optional).
           </p>
         </div>
@@ -62,15 +62,15 @@ export default function ImportCsvForm() {
           required
           onChange={onFileChange}
           aria-describedby="csv-help"
-          className="w-full text-xs text-slate-400 cursor-pointer file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-slate-800 file:text-slate-200 hover:file:bg-slate-700 file:transition-colors"
+          className="w-full text-xs text-sage-600 cursor-pointer file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-sage-200 file:text-sage-800 hover:file:bg-sage-300 file:transition-colors"
         />
-        <p id="csv-help" className="text-xs text-slate-500">
+        <p id="csv-help" className="text-xs text-sage-500">
           Up to 500 rows and {MAX_FILE_KB} KB. Dates use YYYY-MM-DD, and Type is
           income or expense. If any row is invalid, nothing is imported.{" "}
           <a
             href={`data:text/csv;charset=utf-8,${encodeURIComponent(TEMPLATE)}`}
             download="finsight-template.csv"
-            className="inline-flex items-center gap-1 text-blue-400 hover:text-blue-300 underline underline-offset-2"
+            className="inline-flex items-center gap-1 text-matcha-700 hover:text-matcha-800 underline underline-offset-2"
           >
             <Download className="h-3 w-3" />
             Download template
@@ -78,7 +78,7 @@ export default function ImportCsvForm() {
         </p>
 
         {clientError && (
-          <p role="alert" className="text-sm text-red-400">
+          <p role="alert" className="text-sm text-red-700">
             {clientError}
           </p>
         )}
@@ -88,8 +88,8 @@ export default function ImportCsvForm() {
             role={state.status === "error" ? "alert" : "status"}
             className={`rounded-lg border px-3.5 py-3 text-sm flex items-start gap-2.5 ${
               state.status === "success"
-                ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
-                : "border-red-500/30 bg-red-500/10 text-red-300"
+                ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-800"
+                : "border-red-500/30 bg-red-500/10 text-red-800"
             }`}
           >
             {state.status === "success" ? (
@@ -111,7 +111,7 @@ export default function ImportCsvForm() {
         <button
           type="submit"
           disabled={isPending}
-          className="w-full bg-blue-600 hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 py-2.5 rounded-lg text-sm font-semibold text-white transition-colors disabled:opacity-50"
+          className="w-full bg-matcha-600 hover:bg-matcha-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-matcha-400 py-2.5 rounded-lg text-sm font-semibold text-white transition-colors disabled:opacity-50"
         >
           {isPending ? "Importing…" : "Import transactions"}
         </button>

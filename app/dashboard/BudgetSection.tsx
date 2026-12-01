@@ -10,10 +10,10 @@ import { toast } from "sonner";
 import { formatMonthLabel } from "@/utils/date-format";
 
 const inputClass =
-  "w-full rounded-lg bg-slate-950 border border-slate-700/80 px-3 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors";
-const labelClass = "block text-sm font-medium text-slate-300 mb-1.5";
+  "w-full rounded-lg bg-sage-50 border border-sage-300/80 px-3 py-2.5 text-sm text-sage-900 placeholder:text-sage-500 focus:outline-none focus:border-matcha-500 focus:ring-1 focus:ring-matcha-500 transition-colors";
+const labelClass = "block text-sm font-medium text-sage-700 mb-1.5";
 const focusRing =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-400";
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-matcha-400";
 
 const formatPeso = (val: number | string) =>
   `₱${Number(val).toLocaleString("en-PH", {
@@ -27,7 +27,7 @@ function SubmitButton() {
     <button
       type="submit"
       disabled={pending}
-      className={`w-full bg-blue-600 hover:bg-blue-500 py-2.5 rounded-lg text-sm font-semibold text-white transition-colors disabled:opacity-50 ${focusRing}`}
+      className={`w-full bg-matcha-600 hover:bg-matcha-700 py-2.5 rounded-lg text-sm font-semibold text-white transition-colors disabled:opacity-50 ${focusRing}`}
     >
       {pending ? "Saving…" : "Save budget"}
     </button>
@@ -41,18 +41,18 @@ const STATUS_STYLE: Record<
   { bar: string; chip: string; label: string }
 > = {
   ok: {
-    bar: "bg-blue-500",
-    chip: "bg-emerald-500/10 text-emerald-400",
+    bar: "bg-matcha-500",
+    chip: "bg-emerald-500/10 text-emerald-700",
     label: "On track",
   },
   warning: {
     bar: "bg-amber-500",
-    chip: "bg-amber-500/10 text-amber-400",
+    chip: "bg-amber-500/10 text-amber-700",
     label: "Near limit",
   },
   over: {
     bar: "bg-red-500",
-    chip: "bg-red-500/10 text-red-400",
+    chip: "bg-red-500/10 text-red-700",
     label: "Over budget",
   },
 };
@@ -149,9 +149,9 @@ export default function BudgetSection({
       {/* Page heading */}
       <div>
         <h2 className="text-xl font-semibold tracking-tight">Monthly budget</h2>
-        <p className="text-sm text-slate-400 mt-1">
+        <p className="text-sm text-sage-600 mt-1">
           Spending limits for{" "}
-          <span className="text-slate-200 font-medium">
+          <span className="text-sage-800 font-medium">
             {formatMonthLabel(currentMonth)}
           </span>
         </p>
@@ -159,27 +159,27 @@ export default function BudgetSection({
 
       {/* Overall summary */}
       {rows.length > 0 && (
-        <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-5 space-y-4">
+        <section className="rounded-xl border border-sage-200 glass bg-surface/60 p-5 space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
             <div>
-              <p className="text-sm text-slate-400">Total budgeted</p>
-              <p className="mt-1 text-xl font-semibold text-slate-100 tabular-nums">
+              <p className="text-sm text-sage-600">Total budgeted</p>
+              <p className="mt-1 text-xl font-semibold text-sage-900 tabular-nums">
                 {formatPeso(totalLimit)}
               </p>
             </div>
             <div>
-              <p className="text-sm text-slate-400">Spent so far</p>
-              <p className="mt-1 text-xl font-semibold text-slate-100 tabular-nums">
+              <p className="text-sm text-sage-600">Spent so far</p>
+              <p className="mt-1 text-xl font-semibold text-sage-900 tabular-nums">
                 {formatPeso(totalSpent)}
               </p>
             </div>
             <div>
-              <p className="text-sm text-slate-400">
+              <p className="text-sm text-sage-600">
                 {totalRemaining >= 0 ? "Remaining" : "Over by"}
               </p>
               <p
                 className={`mt-1 text-xl font-semibold tabular-nums ${
-                  totalRemaining >= 0 ? "text-emerald-400" : "text-red-400"
+                  totalRemaining >= 0 ? "text-emerald-700" : "text-red-700"
                 }`}
               >
                 {formatPeso(Math.abs(totalRemaining))}
@@ -188,24 +188,24 @@ export default function BudgetSection({
           </div>
 
           <div>
-            <div className="h-2 w-full rounded-full bg-slate-800 overflow-hidden">
+            <div className="h-2 w-full rounded-full bg-sage-200 overflow-hidden">
               <div
                 className={`h-full rounded-full transition-[width] duration-700 ease-out ${STATUS_STYLE[overallStatus].bar}`}
                 style={{ width: `${Math.min(totalPct, 100)}%` }}
               />
             </div>
-            <div className="mt-2 flex items-center justify-between text-xs text-slate-400">
+            <div className="mt-2 flex items-center justify-between text-xs text-sage-600">
               <span>{Math.round(totalPct)}% of total budget used</span>
               <span className="inline-flex items-center gap-1.5">
                 {overCount > 0 ? (
                   <>
-                    <AlertTriangle className="h-3.5 w-3.5 text-red-400" />
+                    <AlertTriangle className="h-3.5 w-3.5 text-red-700" />
                     {overCount} {overCount === 1 ? "category" : "categories"}{" "}
                     over budget
                   </>
                 ) : (
                   <>
-                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-700" />
                     All categories within limit
                   </>
                 )}
@@ -217,16 +217,16 @@ export default function BudgetSection({
 
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-6 items-start">
         {/* Set budget form */}
-        <section className="rounded-xl border border-slate-800 bg-slate-900/60">
-          <header className="flex items-center gap-3 px-5 py-4 border-b border-slate-800">
-            <div className="h-9 w-9 shrink-0 rounded-lg bg-slate-800 text-slate-300 flex items-center justify-center">
+        <section className="rounded-xl border border-sage-200 glass bg-surface/60">
+          <header className="flex items-center gap-3 px-5 py-4 border-b border-sage-200">
+            <div className="h-9 w-9 shrink-0 rounded-lg bg-sage-200 text-sage-700 flex items-center justify-center">
               <PiggyBank className="h-[18px] w-[18px]" />
             </div>
             <div>
-              <h3 className="text-sm font-semibold text-slate-100">
+              <h3 className="text-sm font-semibold text-sage-900">
                 Set a budget
               </h3>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <p className="text-xs text-sage-600 mt-0.5">
                 Saving an existing category updates its limit.
               </p>
             </div>
@@ -262,7 +262,7 @@ export default function BudgetSection({
                 Monthly limit
               </label>
               <div className="relative">
-                <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-slate-500">
+                <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-sage-500">
                   ₱
                 </span>
                 <input
@@ -284,29 +284,29 @@ export default function BudgetSection({
         </section>
 
         {/* Budget list */}
-        <section className="xl:col-span-2 rounded-xl border border-slate-800 bg-slate-900/60">
-          <header className="flex items-center justify-between gap-3 px-5 py-4 border-b border-slate-800">
+        <section className="xl:col-span-2 rounded-xl border border-sage-200 glass bg-surface/60">
+          <header className="flex items-center justify-between gap-3 px-5 py-4 border-b border-sage-200">
             <div>
-              <h3 className="text-sm font-semibold text-slate-100">
+              <h3 className="text-sm font-semibold text-sage-900">
                 Budget progress
               </h3>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <p className="text-xs text-sage-600 mt-0.5">
                 Sorted by how much of each limit is used. The tick marks 80%.
               </p>
             </div>
-            <span className="shrink-0 text-xs font-medium px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 tabular-nums">
+            <span className="shrink-0 text-xs font-medium px-2.5 py-1 rounded-md bg-sage-200 text-sage-700 tabular-nums">
               {rows.length} {rows.length === 1 ? "budget" : "budgets"}
             </span>
           </header>
 
           {rows.length === 0 ? (
-            <div className="px-6 py-14 text-center text-sm text-slate-500">
+            <div className="px-6 py-14 text-center text-sm text-sage-500">
               No budgets for {formatMonthLabel(currentMonth)} yet. Choose a
               category and a limit to set your first one.
             </div>
           ) : (
             <ul
-              className={`divide-y divide-slate-800/70 transition-opacity ${isPending ? "opacity-60" : ""}`}
+              className={`divide-y divide-sage-200/70 transition-opacity ${isPending ? "opacity-60" : ""}`}
             >
               {rows.map((r) => {
                 const style = STATUS_STYLE[r.status];
@@ -318,10 +318,10 @@ export default function BudgetSection({
                       key={r.id}
                       className="px-5 py-4 bg-red-500/5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                     >
-                      <p className="text-sm text-slate-200">
+                      <p className="text-sm text-sage-800">
                         Delete the <span className="font-medium">{r.name}</span>{" "}
                         budget?{" "}
-                        <span className="text-slate-400">
+                        <span className="text-sage-600">
                           Your transactions stay untouched.
                         </span>
                       </p>
@@ -329,7 +329,7 @@ export default function BudgetSection({
                         <button
                           type="button"
                           onClick={() => setConfirmId(null)}
-                          className={`px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm text-slate-200 transition-colors ${focusRing}`}
+                          className={`px-3.5 py-1.5 rounded-lg bg-sage-200 hover:bg-sage-300 text-sm text-sage-800 transition-colors ${focusRing}`}
                         >
                           Cancel
                         </button>
@@ -337,7 +337,7 @@ export default function BudgetSection({
                           type="button"
                           disabled={isPending}
                           onClick={() => handleDelete(r.id)}
-                          className={`px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-sm font-semibold text-white transition-colors disabled:opacity-50 ${focusRing}`}
+                          className={`px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-sm font-semibold text-white transition-colors disabled:opacity-50 ${focusRing}`}
                         >
                           {isPending ? "Deleting…" : "Delete"}
                         </button>
@@ -354,7 +354,7 @@ export default function BudgetSection({
                           className="h-2.5 w-2.5 rounded-full shrink-0"
                           style={{ backgroundColor: r.color }}
                         />
-                        <span className="text-sm font-medium text-slate-100 truncate">
+                        <span className="text-sm font-medium text-sage-900 truncate">
                           {r.name}
                         </span>
                         <span
@@ -364,8 +364,8 @@ export default function BudgetSection({
                         </span>
                       </div>
                       <div className="flex items-center gap-1 shrink-0">
-                        <span className="text-sm text-slate-400 tabular-nums">
-                          <span className="text-slate-100 font-medium">
+                        <span className="text-sm text-sage-600 tabular-nums">
+                          <span className="text-sage-900 font-medium">
                             {formatPeso(r.spent)}
                           </span>{" "}
                           / {formatPeso(r.limit)}
@@ -374,7 +374,7 @@ export default function BudgetSection({
                           type="button"
                           onClick={() => setConfirmId(r.id)}
                           aria-label={`Delete ${r.name} budget`}
-                          className={`ml-2 p-1.5 rounded-md text-slate-500 hover:text-red-400 hover:bg-slate-800 transition-colors sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100 ${focusRing}`}
+                          className={`ml-2 p-1.5 rounded-md text-sage-500 hover:text-red-700 hover:bg-sage-200 transition-colors sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100 ${focusRing}`}
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
@@ -382,7 +382,7 @@ export default function BudgetSection({
                     </div>
 
                     <div
-                      className="relative h-2 w-full rounded-full bg-slate-800 overflow-hidden"
+                      className="relative h-2 w-full rounded-full bg-sage-200 overflow-hidden"
                       role="progressbar"
                       aria-label={`${r.name} budget used`}
                       aria-valuemin={0}
@@ -393,15 +393,15 @@ export default function BudgetSection({
                         className={`h-full rounded-full transition-[width] duration-700 ease-out ${style.bar}`}
                         style={{ width: `${Math.min(r.pct, 100)}%` }}
                       />
-                      <span className="absolute top-0 bottom-0 left-[80%] w-px bg-slate-950/80" />
+                      <span className="absolute top-0 bottom-0 left-[80%] w-px bg-sage-50/80" />
                     </div>
 
-                    <div className="flex items-center justify-between text-xs text-slate-400">
+                    <div className="flex items-center justify-between text-xs text-sage-600">
                       <span className="tabular-nums">
                         {Math.round(r.pct)}% used
                       </span>
                       <span
-                        className={`tabular-nums ${left < 0 ? "text-red-400" : ""}`}
+                        className={`tabular-nums ${left < 0 ? "text-red-700" : ""}`}
                       >
                         {left >= 0
                           ? `${formatPeso(left)} left`

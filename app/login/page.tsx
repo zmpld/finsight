@@ -72,7 +72,7 @@ export default function LoginPage() {
           Don’t have an account?{" "}
           <Link
             href="/signup"
-            className={`rounded font-medium text-blue-400 hover:text-blue-300 ${authFocusRing}`}
+            className={`rounded font-medium text-matcha-700 hover:text-matcha-800 ${authFocusRing}`}
           >
             Sign up
           </Link>
@@ -122,7 +122,7 @@ export default function LoginPage() {
               placeholder="The name of the account to open"
               className={authInputClass}
             />
-            <p className="mt-1.5 text-xs text-slate-500">
+            <p className="mt-1.5 text-xs text-sage-500">
               Needed only when you have several accounts with this email.
             </p>
           </div>
@@ -130,7 +130,7 @@ export default function LoginPage() {
           <button
             type="button"
             onClick={() => setShowName(true)}
-            className={`rounded text-sm text-slate-400 underline underline-offset-2 hover:text-slate-200 ${authFocusRing}`}
+            className={`rounded text-sm text-sage-600 underline underline-offset-2 hover:text-sage-800 ${authFocusRing}`}
           >
             More than one account with this email?
           </button>
@@ -139,7 +139,7 @@ export default function LoginPage() {
         <button
           type="submit"
           disabled={loading}
-          className={`w-full rounded-lg bg-blue-600 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-500 disabled:opacity-60 ${authFocusRing}`}
+          className={`w-full rounded-lg bg-matcha-600 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-matcha-700 disabled:opacity-60 ${authFocusRing}`}
         >
           {loading ? "Signing in…" : "Sign in"}
         </button>

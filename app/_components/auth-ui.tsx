@@ -9,10 +9,10 @@ import { Eye, EyeOff, AlertCircle, CheckCircle2 } from "lucide-react";
 
 /* 16px text on small screens stops iOS Safari from zooming into focused inputs */
 export const authInputClass =
-  "w-full rounded-lg bg-slate-950 border border-slate-700/80 px-3 py-2.5 text-base sm:text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors";
-export const authLabelClass = "block text-sm font-medium text-slate-300 mb-1.5";
+  "w-full rounded-lg bg-sage-50 border border-sage-300/80 px-3 py-2.5 text-base sm:text-sm text-sage-900 placeholder:text-sage-500 focus:outline-none focus:border-matcha-500 focus:ring-1 focus:ring-matcha-500 transition-colors";
+export const authLabelClass = "block text-sm font-medium text-sage-700 mb-1.5";
 export const authFocusRing =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400";
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-matcha-400";
 
 export function AuthShell({
   title,
@@ -26,7 +26,7 @@ export function AuthShell({
   footer: ReactNode;
 }) {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-slate-950 px-4 py-10 text-slate-100">
+    <div className="flex min-h-screen flex-col items-center justify-center px-4 py-10 text-sage-900">
       <Link
         href="/"
         className={`mb-8 flex items-center gap-3 rounded-lg ${authFocusRing}`}
@@ -36,20 +36,20 @@ export function AuthShell({
           alt=""
           width={32}
           height={32}
-          className="h-8 w-8 object-contain rounded-lg"
+          className="logo-matcha h-8 w-8 object-contain rounded-lg"
         />
-        <span className="text-lg font-semibold tracking-tight text-white">
+        <span className="text-lg font-semibold tracking-tight text-sage-900">
           Finsight
         </span>
       </Link>
 
-      <main className="w-full max-w-md rounded-xl border border-slate-800 bg-slate-900/60 p-6 sm:p-8">
+      <main className="w-full max-w-md rounded-xl border border-sage-200 glass bg-surface/60 p-6 sm:p-8">
         <h1 className="text-xl font-semibold tracking-tight">{title}</h1>
-        <p className="mt-1.5 mb-6 text-sm text-slate-400">{subtitle}</p>
+        <p className="mt-1.5 mb-6 text-sm text-sage-600">{subtitle}</p>
         {children}
       </main>
 
-      <p className="mt-6 text-center text-sm text-slate-400">{footer}</p>
+      <p className="mt-6 text-center text-sm text-sage-600">{footer}</p>
     </div>
   );
 }
@@ -67,8 +67,8 @@ export function Notice({
       role={ok ? "status" : "alert"}
       className={`mb-5 flex items-start gap-2.5 rounded-lg border px-3.5 py-3 text-sm ${
         ok
-          ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
-          : "border-red-500/30 bg-red-500/10 text-red-300"
+          ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-800"
+          : "border-red-500/30 bg-red-500/10 text-red-800"
       }`}
     >
       {ok ? (
@@ -121,7 +121,7 @@ export function PasswordInput({
           onClick={() => setVisible((v) => !v)}
           aria-label={visible ? "Hide password" : "Show password"}
           aria-pressed={visible}
-          className={`absolute inset-y-0 right-0 flex items-center px-3 text-slate-400 hover:text-slate-200 transition-colors ${authFocusRing}`}
+          className={`absolute inset-y-0 right-0 flex items-center px-3 text-sage-600 hover:text-sage-800 transition-colors ${authFocusRing}`}
         >
           {visible ? (
             <EyeOff className="h-4 w-4" />
@@ -130,7 +130,7 @@ export function PasswordInput({
           )}
         </button>
       </div>
-      {hint && <p className="mt-1.5 text-xs text-slate-500">{hint}</p>}
+      {hint && <p className="mt-1.5 text-xs text-sage-500">{hint}</p>}
     </div>
   );
 }

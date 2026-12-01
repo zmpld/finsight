@@ -21,24 +21,15 @@ import { formatMonthLabel } from "@/utils/date-format";
 
 /* Categorical palette: deliberately avoids pure red/green so those
    stay reserved for income / expense meaning elsewhere. */
-const COLORS = [
-  "#3b82f6",
-  "#14b8a6",
-  "#f59e0b",
-  "#a78bfa",
-  "#f472b6",
-  "#22d3ee",
-  "#94a3b8",
-  "#fb923c",
-];
+const COLORS = Array.from({ length: 8 }, (_, i) => `var(--chart-${i + 1})`);
 
 const SEMANTIC = {
-  income: "#10b981",
-  expense: "#ef4444",
-  net: "#60a5fa",
+  income: "var(--chart-income)",
+  expense: "var(--chart-expense)",
+  net: "var(--chart-net)",
 };
 
-const AXIS_TICK = { fill: "#94a3b8", fontSize: 12 };
+const AXIS_TICK = { fill: "var(--chart-axis)", fontSize: 12 };
 
 const getCategoryName = (catRef: any) => {
   if (!catRef) return "Unassigned";
@@ -58,7 +49,7 @@ const compactPeso = (val: number) =>
     maximumFractionDigits: 1,
   }).format(val)}`;
 
-const cardClass = "rounded-xl border border-slate-800 bg-slate-900/60";
+const cardClass = "rounded-xl border border-sage-200 glass bg-surface/60";
 
 type Slice = { name: string; value: number };
 
@@ -79,12 +70,12 @@ function StatTile({
   return (
     <div className={`${cardClass} p-4 flex items-center justify-between gap-3`}>
       <div className="min-w-0">
-        <p className="text-sm text-slate-400">{label}</p>
-        <p className="text-xl font-semibold text-white mt-1 tabular-nums truncate">
+        <p className="text-sm text-sage-600">{label}</p>
+        <p className="text-xl font-semibold text-sage-900 mt-1 tabular-nums truncate">
           {value}
         </p>
         {hint && (
-          <p className="text-xs text-slate-500 mt-0.5 truncate">{hint}</p>
+          <p className="text-xs text-sage-500 mt-0.5 truncate">{hint}</p>
         )}
       </div>
       <div
@@ -127,9 +118,9 @@ function DonutCard({
 
   return (
     <div className={`${cardClass} flex flex-col`}>
-      <div className="px-5 py-4 border-b border-slate-800">
-        <h3 className="text-sm font-semibold text-slate-100">{title}</h3>
-        <p className="text-xs text-slate-400 mt-0.5">{description}</p>
+      <div className="px-5 py-4 border-b border-sage-200">
+        <h3 className="text-sm font-semibold text-sage-900">{title}</h3>
+        <p className="text-xs text-sage-600 mt-0.5">{description}</p>
       </div>
 
       {data.length > 0 ? (
@@ -162,7 +153,9 @@ function DonutCard({
                       <Cell
                         key={entry.name}
                         fill={COLORS[index % COLORS.length]}
-                        stroke={isSelected ? "#f8fafc" : "none"}
+                        stroke={
+                          isSelected ? "var(--chart-selected-stroke)" : "none"
+                        }
                         strokeWidth={isSelected ? 2 : 0}
                         style={{
                           opacity: dimmed ? 0.35 : 1,
@@ -179,14 +172,14 @@ function DonutCard({
 
             {/* Centre readout */}
             <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center px-16">
-              <span className="text-xs text-slate-400 max-w-full truncate">
+              <span className="text-xs text-sage-600 max-w-full truncate">
                 {centerName}
               </span>
-              <span className="text-base font-semibold text-white tabular-nums">
+              <span className="text-base font-semibold text-sage-900 tabular-nums">
                 {formatPeso(centerValue)}
               </span>
               {active && total > 0 && (
-                <span className="text-xs text-slate-500">
+                <span className="text-xs text-sage-500">
                   {Math.round((active.value / total) * 100)}% of total
                 </span>
               )}
@@ -194,7 +187,7 @@ function DonutCard({
           </div>
 
           {/* Legend doubles as a ranked breakdown */}
-          <ul className="max-h-44 overflow-y-auto divide-y divide-slate-800/70 -mx-1">
+          <ul className="max-h-44 overflow-y-auto divide-y divide-sage-200/70 -mx-1">
             {data.map((entry, index) => {
               const share =
                 total > 0 ? Math.round((entry.value / total) * 100) : 0;
@@ -209,11 +202,11 @@ function DonutCard({
                     onMouseLeave={() => setActiveIndex(null)}
                     onFocus={() => setActiveIndex(index)}
                     onBlur={() => setActiveIndex(null)}
-                    className={`w-full flex items-center gap-3 px-2 py-2 rounded-md text-left text-sm transition-colors disabled:cursor-default focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-400 ${
+                    className={`w-full flex items-center gap-3 px-2 py-2 rounded-md text-left text-sm transition-colors disabled:cursor-default focus-visible:outline focus-visible:outline-2 focus-visible:outline-matcha-400 ${
                       isSelected
-                        ? "bg-slate-800"
+                        ? "bg-sage-200"
                         : enabled
-                          ? "hover:bg-slate-800/60"
+                          ? "hover:bg-sage-200/60"
                           : ""
                     }`}
                   >
@@ -221,13 +214,13 @@ function DonutCard({
                       className="h-2.5 w-2.5 rounded-sm shrink-0"
                       style={{ backgroundColor: COLORS[index % COLORS.length] }}
                     />
-                    <span className="flex-1 truncate text-slate-200">
+                    <span className="flex-1 truncate text-sage-800">
                       {entry.name}
                     </span>
-                    <span className="text-slate-300 tabular-nums">
+                    <span className="text-sage-700 tabular-nums">
                       {formatPeso(entry.value)}
                     </span>
-                    <span className="w-9 text-right text-slate-500 tabular-nums">
+                    <span className="w-9 text-right text-sage-500 tabular-nums">
                       {share}%
                     </span>
                   </button>
@@ -237,7 +230,7 @@ function DonutCard({
           </ul>
         </div>
       ) : (
-        <div className="h-72 flex items-center justify-center text-sm text-slate-500 px-6 text-center">
+        <div className="h-72 flex items-center justify-center text-sm text-sage-500 px-6 text-center">
           {emptyText}
         </div>
       )}
@@ -248,8 +241,8 @@ function DonutCard({
 function FlowTooltip({ active, payload, label }: any) {
   if (!active || !payload?.length) return null;
   return (
-    <div className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2.5 shadow-lg text-xs min-w-[170px]">
-      <p className="font-semibold text-slate-100 mb-2">
+    <div className="rounded-lg border border-sage-300 bg-sage-50 px-3 py-2.5 shadow-lg text-xs min-w-[170px]">
+      <p className="font-semibold text-sage-900 mb-2">
         {formatMonthLabel(label)}
       </p>
       <div className="space-y-1.5">
@@ -258,14 +251,14 @@ function FlowTooltip({ active, payload, label }: any) {
             key={p.dataKey}
             className="flex items-center justify-between gap-4"
           >
-            <span className="flex items-center gap-2 text-slate-400">
+            <span className="flex items-center gap-2 text-sage-600">
               <span
                 className="h-2 w-2 rounded-full"
                 style={{ backgroundColor: p.color || p.stroke }}
               />
               {p.name}
             </span>
-            <span className="text-slate-100 tabular-nums font-medium">
+            <span className="text-sage-900 tabular-nums font-medium">
               {p.value < 0 ? "-" : ""}
               {formatPeso(Math.abs(p.value))}
             </span>
@@ -416,13 +409,13 @@ export default function ChartsSection({
           label="Expense categories"
           value={`${pieData.length} tracked`}
           icon={Layers}
-          iconClass="bg-blue-500/10 text-blue-400"
+          iconClass="bg-matcha-500/10 text-matcha-700"
         />
         <StatTile
           label="Income sources"
           value={`${incomePieData.length} tracked`}
           icon={TrendingUp}
-          iconClass="bg-emerald-500/10 text-emerald-400"
+          iconClass="bg-emerald-500/10 text-emerald-700"
         />
         <StatTile
           label="Largest expense category"
@@ -431,7 +424,7 @@ export default function ChartsSection({
           }
           hint={pieData.length > 0 ? pieData[0].name : undefined}
           icon={ShieldAlert}
-          iconClass="bg-red-500/10 text-red-400"
+          iconClass="bg-red-500/10 text-red-700"
         />
       </div>
 
@@ -480,11 +473,11 @@ export default function ChartsSection({
 
           {/* Monthly cash flow */}
           <div className={`${cardClass} lg:col-span-2`}>
-            <div className="px-5 py-4 border-b border-slate-800">
-              <h3 className="text-sm font-semibold text-slate-100">
+            <div className="px-5 py-4 border-b border-sage-200">
+              <h3 className="text-sm font-semibold text-sage-900">
                 Monthly cash flow
               </h3>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <p className="text-xs text-sage-600 mt-0.5">
                 Income and expenses per month, with the net result as a line.
               </p>
             </div>
@@ -497,12 +490,15 @@ export default function ChartsSection({
                       data={barData}
                       margin={{ top: 8, right: 8, left: 0, bottom: 0 }}
                     >
-                      <CartesianGrid stroke="#1e293b" vertical={false} />
+                      <CartesianGrid
+                        stroke="var(--chart-grid)"
+                        vertical={false}
+                      />
                       <XAxis
                         dataKey="month"
                         tick={AXIS_TICK}
                         tickLine={false}
-                        axisLine={{ stroke: "#1e293b" }}
+                        axisLine={{ stroke: "var(--chart-grid)" }}
                         tickMargin={8}
                         tickFormatter={(val) => formatMonthLabel(val)}
                       />
@@ -514,7 +510,7 @@ export default function ChartsSection({
                         tickFormatter={(val) => compactPeso(val)}
                       />
                       <Tooltip
-                        cursor={{ fill: "rgba(148, 163, 184, 0.08)" }}
+                        cursor={{ fill: "var(--chart-cursor)" }}
                         content={<FlowTooltip />}
                       />
                       <Legend
@@ -523,7 +519,7 @@ export default function ChartsSection({
                         wrapperStyle={{
                           fontSize: 12,
                           paddingTop: 12,
-                          color: "#cbd5e1",
+                          color: "var(--chart-legend)",
                         }}
                       />
                       <Bar
@@ -563,7 +559,7 @@ export default function ChartsSection({
                 </div>
               </div>
             ) : (
-              <div className="h-72 flex items-center justify-center text-sm text-slate-500">
+              <div className="h-72 flex items-center justify-center text-sm text-sage-500">
                 No monthly data for this period.
               </div>
             )}
@@ -574,31 +570,31 @@ export default function ChartsSection({
         {showInspector && drillThroughData && (
           <aside
             aria-label="Transaction details"
-            className="rounded-xl border border-slate-700 bg-slate-900 flex flex-col overflow-hidden xl:sticky xl:top-6"
+            className="rounded-xl border border-sage-300 bg-surface/80 backdrop-blur-xl flex flex-col overflow-hidden xl:sticky xl:top-6"
           >
-            <div className="px-4 py-3.5 border-b border-slate-800 flex items-start justify-between gap-3">
+            <div className="px-4 py-3.5 border-b border-sage-200 flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <h3 className="text-sm font-semibold text-white truncate">
+                <h3 className="text-sm font-semibold text-sage-900 truncate">
                   {drillThroughData.title}
                 </h3>
-                <p className="text-xs text-slate-400 mt-0.5">
+                <p className="text-xs text-sage-600 mt-0.5">
                   {drillThroughData.subtitle}
                 </p>
               </div>
               <button
                 onClick={() => setDrillThroughData(null)}
                 aria-label="Close details"
-                className="p-1.5 rounded-md text-slate-400 hover:text-white hover:bg-slate-800 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-400"
+                className="p-1.5 rounded-md text-sage-600 hover:text-sage-900 hover:bg-sage-200 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-matcha-400"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="px-4 py-2.5 border-b border-slate-800 flex items-center justify-between text-xs text-slate-400 bg-slate-950/40">
+            <div className="px-4 py-2.5 border-b border-sage-200 flex items-center justify-between text-xs text-sage-600 bg-sage-50/40">
               <span>{drillThroughData.transactions.length} transactions</span>
               <span
                 className={`font-semibold tabular-nums ${
-                  inspectorTotal >= 0 ? "text-emerald-400" : "text-red-400"
+                  inspectorTotal >= 0 ? "text-emerald-700" : "text-red-700"
                 }`}
               >
                 Net {inspectorTotal < 0 ? "-" : ""}
@@ -608,7 +604,7 @@ export default function ChartsSection({
 
             <div className="overflow-y-auto max-h-[480px]">
               {drillThroughData.transactions.length > 0 ? (
-                <ul className="divide-y divide-slate-800/70">
+                <ul className="divide-y divide-sage-200/70">
                   {drillThroughData.transactions.map((t, idx) => {
                     const isIncome = t.type === "income";
                     return (
@@ -617,10 +613,10 @@ export default function ChartsSection({
                         className="px-4 py-3 flex items-center justify-between gap-3"
                       >
                         <div className="min-w-0">
-                          <p className="text-sm text-slate-100 truncate">
+                          <p className="text-sm text-sage-900 truncate">
                             {t.description || "Untitled transaction"}
                           </p>
-                          <p className="mt-0.5 flex items-center gap-1.5 text-xs text-slate-500">
+                          <p className="mt-0.5 flex items-center gap-1.5 text-xs text-sage-500">
                             <Calendar className="h-3 w-3 shrink-0" />
                             <span>
                               {t.transaction_date ||
@@ -633,7 +629,7 @@ export default function ChartsSection({
                         </div>
                         <span
                           className={`text-sm font-medium whitespace-nowrap tabular-nums ${
-                            isIncome ? "text-emerald-400" : "text-red-400"
+                            isIncome ? "text-emerald-700" : "text-red-700"
                           }`}
                         >
                           {isIncome ? "+" : "-"}
@@ -644,16 +640,16 @@ export default function ChartsSection({
                   })}
                 </ul>
               ) : (
-                <div className="py-12 text-center text-sm text-slate-500">
+                <div className="py-12 text-center text-sm text-sage-500">
                   No transactions found.
                 </div>
               )}
             </div>
 
-            <div className="px-4 py-3 border-t border-slate-800 flex justify-end">
+            <div className="px-4 py-3 border-t border-sage-200 flex justify-end">
               <button
                 onClick={() => setDrillThroughData(null)}
-                className="text-xs font-semibold text-blue-400 hover:text-blue-300 transition-colors"
+                className="text-xs font-semibold text-matcha-700 hover:text-matcha-800 transition-colors"
               >
                 Clear selection
               </button>

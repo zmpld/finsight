@@ -68,7 +68,7 @@ function parseInsights(raw: string): Block[] {
 function renderInline(text: string): ReactNode[] {
   return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
     part.startsWith("**") && part.endsWith("**") && part.length > 4 ? (
-      <strong key={i} className="font-semibold text-slate-100">
+      <strong key={i} className="font-semibold text-sage-900">
         {part.slice(2, -2)}
       </strong>
     ) : (
@@ -90,7 +90,7 @@ function InsightBody({ text }: { text: string }) {
             return (
               <h3
                 key={i}
-                className="pt-2 first:pt-0 text-sm font-semibold text-slate-100"
+                className="pt-2 first:pt-0 text-sm font-semibold text-sage-900"
               >
                 {renderInline(b.text)}
               </h3>
@@ -100,15 +100,15 @@ function InsightBody({ text }: { text: string }) {
             return (
               <div
                 key={i}
-                className="flex items-start gap-3 text-sm leading-relaxed text-slate-300"
+                className="flex items-start gap-3 text-sm leading-relaxed text-sage-700"
               >
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-400" />
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-matcha-400" />
                 <p>{renderInline(b.text)}</p>
               </div>
             );
           }
           return (
-            <p key={i} className="text-sm leading-relaxed text-slate-300">
+            <p key={i} className="text-sm leading-relaxed text-sage-700">
               {renderInline(b.text)}
             </p>
           );
@@ -116,11 +116,11 @@ function InsightBody({ text }: { text: string }) {
       </div>
 
       {summary.length > 0 && (
-        <div className="rounded-lg border border-slate-800 border-l-2 border-l-blue-500 bg-slate-900 px-4 py-3">
-          <p className="text-sm font-semibold text-slate-100 mb-1">Summary</p>
+        <div className="rounded-lg border border-sage-200 border-l-2 border-l-matcha-500 bg-surface/80 backdrop-blur-xl px-4 py-3">
+          <p className="text-sm font-semibold text-sage-900 mb-1">Summary</p>
           <div className="space-y-1.5">
             {summary.map((b, i) => (
-              <p key={i} className="text-sm leading-relaxed text-slate-300">
+              <p key={i} className="text-sm leading-relaxed text-sage-700">
                 {renderInline(b.text)}
               </p>
             ))}
@@ -159,17 +159,17 @@ export default function AIInsightsSection() {
   };
 
   return (
-    <section className="rounded-xl border border-slate-800 bg-slate-900/60">
-      <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between px-5 py-4 border-b border-slate-800">
+    <section className="rounded-xl border border-sage-200 glass bg-surface/60">
+      <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between px-5 py-4 border-b border-sage-200">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="h-9 w-9 shrink-0 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center">
+          <div className="h-9 w-9 shrink-0 rounded-lg bg-matcha-500/10 text-matcha-700 flex items-center justify-center">
             <Sparkles className="h-[18px] w-[18px]" />
           </div>
           <div className="min-w-0">
-            <h2 className="text-sm font-semibold text-slate-100">
+            <h2 className="text-sm font-semibold text-sage-900">
               AI financial insights
             </h2>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-sage-600 mt-0.5">
               Sends your 50 most recent transactions to Google Gemini for
               analysis. It only runs when you ask.
             </p>
@@ -180,7 +180,7 @@ export default function AIInsightsSection() {
           type="button"
           onClick={handleGenerate}
           disabled={isPending}
-          className="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-sm font-semibold text-white transition-colors disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
+          className="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-matcha-600 hover:bg-matcha-700 text-sm font-semibold text-white transition-colors disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-matcha-400"
         >
           <RefreshCw className={`h-4 w-4 ${isPending ? "animate-spin" : ""}`} />
           {isPending
@@ -195,7 +195,7 @@ export default function AIInsightsSection() {
         {error && (
           <div
             role="alert"
-            className="rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300 flex items-start gap-2.5"
+            className="rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-800 flex items-start gap-2.5"
           >
             <AlertCircle className="h-4 w-4 mt-0.5 shrink-0" />
             <span>{error}</span>
@@ -208,10 +208,10 @@ export default function AIInsightsSection() {
             aria-label="Analyzing your transactions"
             className="space-y-3 animate-pulse"
           >
-            <div className="h-3.5 w-1/3 rounded bg-slate-800" />
-            <div className="h-3 w-full rounded bg-slate-800/70" />
-            <div className="h-3 w-11/12 rounded bg-slate-800/70" />
-            <div className="h-3 w-4/5 rounded bg-slate-800/70" />
+            <div className="h-3.5 w-1/3 rounded bg-sage-200" />
+            <div className="h-3 w-full rounded bg-sage-200/70" />
+            <div className="h-3 w-11/12 rounded bg-sage-200/70" />
+            <div className="h-3 w-4/5 rounded bg-sage-200/70" />
           </div>
         )}
 
@@ -219,7 +219,7 @@ export default function AIInsightsSection() {
           <div className="space-y-4">
             <InsightBody text={insight} />
             {generatedAt && (
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-sage-500">
                 Generated at{" "}
                 {generatedAt.toLocaleTimeString("en-PH", {
                   hour: "numeric",
@@ -233,7 +233,7 @@ export default function AIInsightsSection() {
         )}
 
         {!isPending && !insight && !error && (
-          <p className="text-sm text-slate-400">
+          <p className="text-sm text-sage-600">
             Generate a short review of your spending, savings and budget habits,
             with suggestions for what to change next month.
           </p>

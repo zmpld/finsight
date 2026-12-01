@@ -64,10 +64,10 @@ const FILTERS = [
 ] as const;
 
 const inputClass =
-  "w-full rounded-lg bg-slate-900 border border-slate-700/80 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors";
-const labelClass = "block text-xs font-medium text-slate-400 mb-1.5";
+  "w-full rounded-lg bg-surface/80 backdrop-blur-xl border border-sage-300/80 px-3 py-2 text-sm text-sage-900 placeholder:text-sage-500 focus:outline-none focus:border-matcha-500 focus:ring-1 focus:ring-matcha-500 transition-colors";
+const labelClass = "block text-xs font-medium text-sage-600 mb-1.5";
 const focusRing =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-400";
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-matcha-400";
 
 const formatPeso = (val: number | string) =>
   `₱${Number(val).toLocaleString("en-PH", {
@@ -224,32 +224,32 @@ export default function TransactionsSection({
     SORT_GROUPS.flat().find((o) => o.id === sortBy)?.label ?? "Sort";
 
   return (
-    <section className="rounded-xl border border-slate-800 bg-slate-900/60">
+    <section className="rounded-xl border border-sage-200 glass bg-surface/60">
       {/* Header */}
-      <header className="px-5 py-4 border-b border-slate-800 flex items-start justify-between gap-4">
+      <header className="px-5 py-4 border-b border-sage-200 flex items-start justify-between gap-4">
         <div>
-          <h2 className="text-sm font-semibold text-slate-100">Transactions</h2>
-          <p className="text-xs text-slate-400 mt-0.5">
+          <h2 className="text-sm font-semibold text-sage-900">Transactions</h2>
+          <p className="text-xs text-sage-600 mt-0.5">
             Search, edit or delete entries for the selected period.
           </p>
         </div>
-        <span className="shrink-0 text-xs font-medium px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 tabular-nums">
+        <span className="shrink-0 text-xs font-medium px-2.5 py-1 rounded-md bg-sage-200 text-sage-700 tabular-nums">
           {sortedTransactions.length} of {transactions.length}
         </span>
       </header>
 
       {/* Toolbar */}
-      <div className="px-5 py-4 space-y-3 border-b border-slate-800">
+      <div className="px-5 py-4 space-y-3 border-b border-sage-200">
         <div className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
-            <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-sage-500" />
             <input
               type="search"
               aria-label="Search transactions"
               placeholder="Search description or category"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className={`${inputClass} !bg-slate-950 pl-9`}
+              className={`${inputClass} !bg-sage-50 pl-9`}
             />
           </div>
 
@@ -260,27 +260,27 @@ export default function TransactionsSection({
               aria-haspopup="menu"
               aria-expanded={isSortOpen}
               onClick={() => setIsSortOpen((o) => !o)}
-              className={`w-full sm:w-auto inline-flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-slate-950 border border-slate-700/80 hover:border-slate-600 text-sm text-slate-300 transition-colors ${focusRing}`}
+              className={`w-full sm:w-auto inline-flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-sage-50 border border-sage-300/80 hover:border-sage-400 text-sm text-sage-700 transition-colors ${focusRing}`}
             >
               <span className="inline-flex items-center gap-2">
-                <ArrowUpDown className="h-4 w-4 text-slate-500" />
+                <ArrowUpDown className="h-4 w-4 text-sage-500" />
                 {activeSortLabel}
               </span>
               <ChevronDown
-                className={`h-4 w-4 text-slate-500 transition-transform ${isSortOpen ? "rotate-180" : ""}`}
+                className={`h-4 w-4 text-sage-500 transition-transform ${isSortOpen ? "rotate-180" : ""}`}
               />
             </button>
 
             {isSortOpen && (
               <div
                 role="menu"
-                className="absolute right-0 mt-2 w-56 rounded-lg bg-slate-950 border border-slate-700 shadow-xl py-1 z-30"
+                className="absolute right-0 mt-2 w-56 rounded-lg bg-sage-50 border border-sage-300 shadow-xl py-1 z-30"
               >
                 {SORT_GROUPS.map((group, gi) => (
                   <div
                     key={gi}
                     className={
-                      gi > 0 ? "border-t border-slate-800 mt-1 pt-1" : ""
+                      gi > 0 ? "border-t border-sage-200 mt-1 pt-1" : ""
                     }
                   >
                     {group.map((opt) => (
@@ -293,11 +293,11 @@ export default function TransactionsSection({
                           setSortBy(opt.id);
                           setIsSortOpen(false);
                         }}
-                        className="w-full flex items-center justify-between px-3 py-2 text-sm text-slate-300 hover:bg-slate-800/70 transition-colors"
+                        className="w-full flex items-center justify-between px-3 py-2 text-sm text-sage-700 hover:bg-sage-200/70 transition-colors"
                       >
                         {opt.label}
                         {sortBy === opt.id && (
-                          <Check className="h-4 w-4 text-blue-400" />
+                          <Check className="h-4 w-4 text-matcha-700" />
                         )}
                       </button>
                     ))}
@@ -312,7 +312,7 @@ export default function TransactionsSection({
         <div
           role="tablist"
           aria-label="Filter by type"
-          className="inline-flex p-1 rounded-lg bg-slate-950 border border-slate-800"
+          className="inline-flex p-1 rounded-lg bg-sage-50 border border-sage-200"
         >
           {FILTERS.map((f) => (
             <button
@@ -323,8 +323,8 @@ export default function TransactionsSection({
               onClick={() => setFilterType(f.id)}
               className={`px-4 py-1.5 text-sm font-medium rounded-md transition-colors ${focusRing} ${
                 filterType === f.id
-                  ? "bg-slate-800 text-white"
-                  : "text-slate-400 hover:text-slate-200"
+                  ? "bg-sage-200 text-sage-900"
+                  : "text-sage-600 hover:text-sage-800"
               }`}
             >
               {f.label}
@@ -334,7 +334,7 @@ export default function TransactionsSection({
       </div>
 
       {/* Column headings (desktop) */}
-      <div className="hidden sm:grid grid-cols-[minmax(0,1fr)_6.5rem_9rem_5rem] gap-x-4 px-5 py-2 text-xs font-medium text-slate-500 border-b border-slate-800">
+      <div className="hidden sm:grid grid-cols-[minmax(0,1fr)_6.5rem_9rem_5rem] gap-x-4 px-5 py-2 text-xs font-medium text-sage-500 border-b border-sage-200">
         <span>Description</span>
         <span>Date</span>
         <span className="text-right">Amount</span>
@@ -343,14 +343,14 @@ export default function TransactionsSection({
 
       {/* Rows */}
       {sortedTransactions.length === 0 ? (
-        <div className="px-6 py-14 text-center text-sm text-slate-500">
+        <div className="px-6 py-14 text-center text-sm text-sage-500">
           {transactions.length === 0
             ? "No transactions in this period. Add one with the form to get started."
             : "No transactions match your search or filter."}
         </div>
       ) : (
         <ul
-          className={`divide-y divide-slate-800/70 transition-opacity ${isPending ? "opacity-60" : ""}`}
+          className={`divide-y divide-sage-200/70 transition-opacity ${isPending ? "opacity-60" : ""}`}
         >
           {sortedTransactions.map((t) => {
             const isIncome = t.type === "income";
@@ -359,7 +359,7 @@ export default function TransactionsSection({
             /* ---- Edit mode ---- */
             if (editingId === t.id) {
               return (
-                <li key={t.id} className="px-5 py-4 bg-slate-950/60">
+                <li key={t.id} className="px-5 py-4 bg-sage-50/60">
                   <div className="space-y-3">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
@@ -430,7 +430,7 @@ export default function TransactionsSection({
                       <button
                         type="button"
                         onClick={() => setEditingId(null)}
-                        className={`px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm text-slate-200 transition-colors ${focusRing}`}
+                        className={`px-3.5 py-2 rounded-lg bg-sage-200 hover:bg-sage-300 text-sm text-sage-800 transition-colors ${focusRing}`}
                       >
                         Cancel
                       </button>
@@ -438,7 +438,7 @@ export default function TransactionsSection({
                         type="button"
                         disabled={isPending}
                         onClick={() => handleSaveEdit(t.id)}
-                        className={`px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-sm font-semibold text-white transition-colors disabled:opacity-50 ${focusRing}`}
+                        className={`px-3.5 py-2 rounded-lg bg-matcha-600 hover:bg-matcha-700 text-sm font-semibold text-white transition-colors disabled:opacity-50 ${focusRing}`}
                       >
                         {isPending ? "Saving…" : "Save changes"}
                       </button>
@@ -455,21 +455,19 @@ export default function TransactionsSection({
                   key={t.id}
                   className="px-5 py-3.5 bg-red-500/5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                 >
-                  <p className="text-sm text-slate-200 min-w-0">
+                  <p className="text-sm text-sage-800 min-w-0">
                     Delete{" "}
                     <span className="font-medium truncate">
                       “{t.description}”
                     </span>
                     ?{" "}
-                    <span className="text-slate-400">
-                      This can’t be undone.
-                    </span>
+                    <span className="text-sage-600">This can’t be undone.</span>
                   </p>
                   <div className="flex gap-2 shrink-0">
                     <button
                       type="button"
                       onClick={() => setConfirmDeleteId(null)}
-                      className={`px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm text-slate-200 transition-colors ${focusRing}`}
+                      className={`px-3.5 py-1.5 rounded-lg bg-sage-200 hover:bg-sage-300 text-sm text-sage-800 transition-colors ${focusRing}`}
                     >
                       Cancel
                     </button>
@@ -477,7 +475,7 @@ export default function TransactionsSection({
                       type="button"
                       disabled={isPending}
                       onClick={() => handleDelete(t.id)}
-                      className={`px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-sm font-semibold text-white transition-colors disabled:opacity-50 ${focusRing}`}
+                      className={`px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-sm font-semibold text-white transition-colors disabled:opacity-50 ${focusRing}`}
                     >
                       Delete
                     </button>
@@ -490,32 +488,32 @@ export default function TransactionsSection({
             return (
               <li
                 key={t.id}
-                className="group grid grid-cols-[minmax(0,1fr)_auto_auto] sm:grid-cols-[minmax(0,1fr)_6.5rem_9rem_5rem] items-center gap-x-4 px-5 py-3 hover:bg-slate-800/30 transition-colors"
+                className="group grid grid-cols-[minmax(0,1fr)_auto_auto] sm:grid-cols-[minmax(0,1fr)_6.5rem_9rem_5rem] items-center gap-x-4 px-5 py-3 hover:bg-sage-200/30 transition-colors"
               >
                 <div className="min-w-0">
-                  <p className="text-sm font-medium text-slate-100 truncate">
+                  <p className="text-sm font-medium text-sage-900 truncate">
                     {t.description}
                   </p>
-                  <p className="mt-0.5 flex items-center gap-1.5 text-xs text-slate-400 min-w-0">
+                  <p className="mt-0.5 flex items-center gap-1.5 text-xs text-sage-600 min-w-0">
                     <span
                       className="h-2 w-2 rounded-full shrink-0"
                       style={{ backgroundColor: cat.color }}
                     />
                     <span className="truncate">{cat.name}</span>
-                    <span className="sm:hidden text-slate-600">·</span>
+                    <span className="sm:hidden text-sage-400">·</span>
                     <span className="sm:hidden whitespace-nowrap">
                       {formatDate(t.transaction_date)}
                     </span>
                   </p>
                 </div>
 
-                <span className="hidden sm:block text-sm text-slate-400 tabular-nums">
+                <span className="hidden sm:block text-sm text-sage-600 tabular-nums">
                   {formatDate(t.transaction_date)}
                 </span>
 
                 <span
                   className={`text-sm font-semibold text-right tabular-nums ${
-                    isIncome ? "text-emerald-400" : "text-slate-100"
+                    isIncome ? "text-emerald-700" : "text-sage-900"
                   }`}
                 >
                   {isIncome ? "+" : "-"}
@@ -527,7 +525,7 @@ export default function TransactionsSection({
                     type="button"
                     onClick={() => handleStartEdit(t)}
                     aria-label={`Edit ${t.description}`}
-                    className={`p-1.5 rounded-md text-slate-400 hover:text-white hover:bg-slate-800 transition-colors ${focusRing}`}
+                    className={`p-1.5 rounded-md text-sage-600 hover:text-sage-900 hover:bg-sage-200 transition-colors ${focusRing}`}
                   >
                     <Pencil className="h-4 w-4" />
                   </button>
@@ -538,7 +536,7 @@ export default function TransactionsSection({
                       setConfirmDeleteId(t.id);
                     }}
                     aria-label={`Delete ${t.description}`}
-                    className={`p-1.5 rounded-md text-slate-400 hover:text-red-400 hover:bg-slate-800 transition-colors ${focusRing}`}
+                    className={`p-1.5 rounded-md text-sage-600 hover:text-red-700 hover:bg-sage-200 transition-colors ${focusRing}`}
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
@@ -551,7 +549,7 @@ export default function TransactionsSection({
 
       {/* Footer summary */}
       {sortedTransactions.length > 0 && (
-        <footer className="px-5 py-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+        <footer className="px-5 py-3 border-t border-sage-200 flex items-center justify-between text-xs text-sage-600">
           <span>
             {sortedTransactions.length} transaction
             {sortedTransactions.length === 1 ? "" : "s"} shown
@@ -560,7 +558,7 @@ export default function TransactionsSection({
             Net{" "}
             <span
               className={`font-semibold tabular-nums ${
-                shownNet >= 0 ? "text-emerald-400" : "text-red-400"
+                shownNet >= 0 ? "text-emerald-700" : "text-red-700"
               }`}
             >
               {shownNet < 0 ? "-" : ""}
